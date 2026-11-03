@@ -6,7 +6,7 @@ company: Beni
 logo: beni
 accent: "#f55b02"
 cover: beni-cover.jpg
-timeframe: "Dec 2022 – Jan 2023"
+timeframe: "Nov 2021 – Feb 2022"
 role: UX & visual designer, part of a 3-designer team (with 3 developers)
 team: 3 Designers, 3 Developers, 2 Founder Stakeholders
 metadata: Led 3-person design team • 16 user interviews
