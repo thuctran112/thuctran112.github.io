@@ -27,6 +27,8 @@ jobs:
 
       - name: Build with Astro
         run: npm run build
+        env:
+          CASE_STUDY_PASSWORD: ${{ secrets.CASE_STUDY_PASSWORD }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

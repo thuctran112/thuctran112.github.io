@@ -2,7 +2,6 @@
 
 import Layout from "../../layouts/Layout.astro";
 import CaseStudyMeta from "../../components/CaseStudyMeta.astro";
-import ClientPasswordGate from "../../components/ClientPasswordGate.astro";
 import { getEntry, render, getCollection } from "astro:content";
 export async function getStaticPaths() {
   const entries = await getCollection('caseStudies');
@@ -28,8 +27,7 @@ const { Content } = await render(entry);
     <span class="logo-chip">
       <img class="logo-mark page-logo" src={`/logos/${entry.data.logo}.png`} alt={entry.data.company} />
     </span>
-    <ClientPasswordGate isProtected={entry.data.protected}>
-      <h1>{entry.data.title}</h1>
+    <h1>{entry.data.title}</h1>
       <CaseStudyMeta
         timeframe={entry.data.timeframe}
         role={entry.data.role}
@@ -49,7 +47,6 @@ const { Content } = await render(entry);
           </p>
         </div>
       )}
-    </ClientPasswordGate>
   </main>
 </Layout>
 
