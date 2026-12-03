@@ -56,11 +56,16 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 ## Key decisions
 
+<div class="decisions">
+
+
 | | |
 |---|---|
 | **01. Scoping** | Identified a revenue-risk finding (proof-of-delivery uploads) outside the project scope and flagged it separately to keep the team focused. |
 | **02. Buy vs. build** | Used Vue Material as the foundation, then built custom components (drag-and-drop planning, live map) to hit the deadline. |
 | **03. Timeline as a tool** | Extended the status timeline to let users mark status, message, and receive alerts, closing the communication gap. |
+
+</div>
 
 
 IDEATION
@@ -136,11 +141,23 @@ SOLUTION
 </figure>
 
 
+<div class="outcome">
+
 OUTCOME
 
 ## Pain points addressed, and what happened after
 
 Our design addressed 80% of the identified pain points for customer service, 45% for planners, and 36% for driver managers, with reduced workflow complexity in order entry, plan assignment, search, and planning. The project was paused before launch due to company-wide cuts. In usability testing, users and the product owner responded positively to the timeline, alerts, and drag-and-drop planning, all seen as faster and clearer than the legacy workflow.
+
+<div class="stats">
+
+<div class="stat"><span class="stat-value">80%</span><span class="stat-label">Customer service pain points addressed</span></div>
+<div class="stat"><span class="stat-value">45%</span><span class="stat-label">Planner pain points addressed</span></div>
+<div class="stat"><span class="stat-value">36%</span><span class="stat-label">Driver manager pain points addressed</span></div>
+
+</div>
+
+</div>
 
 REFLECTION
 

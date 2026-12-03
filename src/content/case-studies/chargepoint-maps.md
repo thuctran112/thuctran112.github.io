@@ -28,6 +28,13 @@ DISCOVERY
 
 Working with a researcher, a UI designer, another designer, and ChargePoint's product owner, the team ran a competitive analysis of more than 10 charging station apps, studying how each organized station data in both the broad map view and the single-station detail view. That research surfaced that charge speed (fast vs. slow), station count at a location, and real-time availability were the most consistent, highest-value data points across competitors.
 
+<div class="stats">
+
+<div class="stat"><span class="stat-value">10+</span><span class="stat-label">Charging station apps reviewed</span></div>
+<div class="stat"><span class="stat-value">3</span><span class="stat-label">Data points that shaped the design</span></div>
+
+</div>
+
 
 ## My contribution
 
@@ -36,8 +43,13 @@ Led the competitive analysis research, and led the map redesign work on how stat
 
 ## Key decisions
 
+<div class="decisions">
+
+
 - **Working with host-owned data:** Most stations are owned by third-party hosts, so data consistency and naming are outside ChargePoint's control. The design focused on reliably communicating availability and charge speed while downplaying unreliable details.
 - **Focus on three data points:** Competitor research showed that charge speed (fast vs. slow), station count at a location, and real-time availability were the most consistent, highest-value data points, so the design put those first.
+
+</div>
 
 
 SOLUTION
@@ -47,11 +59,15 @@ SOLUTION
 - **Improved map discoverability**: reworked station icons and at-a-glance details so availability and charge speed were clearer without opening a station
 - **Amenities filter workflow**: designed a new filtering flow to help users find nearby amenities faster
 
+<div class="outcome">
+
 OUTCOME
 
 ## Approved and handed off to development
 
 The project was approved and moved into development. I handed the work off when I moved to the next engagement, so I don't have visibility into how it performed after launch.
+
+</div>
 
 REFLECTION
 

@@ -16,37 +16,55 @@ if (!entry) {
   return new Response("Not found", { status: 404 });
 }
 
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
 <Layout title={`${entry.data.title} — Melody Tran`}>
   <main>
-    <a class="back" href="/">
-      &larr; Back to all work
-    </a>
-    <span class="logo-chip">
-      <img class="logo-mark page-logo" src={`/logos/${entry.data.logo}.png`} alt={entry.data.company} />
-    </span>
-    <h1>{entry.data.title}</h1>
-      <CaseStudyMeta
-        timeframe={entry.data.timeframe}
-        role={entry.data.role}
-        team={entry.data.team}
-        collaboration={entry.data.collaboration}
-        projectType={entry.data.projectType}
-        platform={entry.data.platform}
-        users={entry.data.users}
-      />
-      <div class="prose">
-        <Content />
-      </div>
-      {entry.data.protected && (
-        <div class="project-info">
-          <p>
-            <strong>Note:</strong> The work shown here is confidential and cannot be shared in full detail. I'm happy to discuss my design process, approach, and the insights I gained from this project over a call. Feel free to reach out at <a href="mailto:yenthuc.tran112@gmail.com">yenthuc.tran112@gmail.com</a> to connect.
-          </p>
-        </div>
+    <div class="layout">
+      {sections.length > 0 && (
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ol>
+            {sections.map((section) => (
+              <li>
+                <a href={`#${section.slug}`}>{section.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       )}
+
+      <div class="content">
+        <a class="back" href="/">
+          &larr; Back to all work
+        </a>
+        <span class="logo-chip">
+          <img class="logo-mark page-logo" src={`/logos/${entry.data.logo}.png`} alt={entry.data.company} />
+        </span>
+        <h1>{entry.data.title}</h1>
+        <CaseStudyMeta
+          timeframe={entry.data.timeframe}
+          role={entry.data.role}
+          team={entry.data.team}
+          collaboration={entry.data.collaboration}
+          projectType={entry.data.projectType}
+          platform={entry.data.platform}
+          users={entry.data.users}
+        />
+        <div class="prose">
+          <Content />
+        </div>
+        {entry.data.protected && (
+          <div class="project-info">
+            <p>
+              <strong>Note:</strong> The work shown here is confidential and cannot be shared in full detail. I'm happy to discuss my design process, approach, and the insights I gained from this project over a call. Feel free to reach out at <a href="mailto:yenthuc.tran112@gmail.com">yenthuc.tran112@gmail.com</a> to connect.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
   </main>
 </Layout>
 
@@ -56,6 +74,18 @@ const { Content } = await render(entry);
     margin: 0 auto;
     padding: var(--space-5) var(--space-4) var(--space-6);
     width: 100%;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  .toc {
+    display: none;
   }
 
   .back {
@@ -118,6 +148,62 @@ const { Content } = await render(entry);
     opacity: 0.7;
   }
 
+  .toc-title {
+    margin: 0 0 var(--space-1);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .toc ol {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc a {
+    display: block;
+    padding-left: 12px;
+    border-left: 2px solid transparent;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease);
+  }
+
+  .toc a:hover {
+    color: var(--fg);
+  }
+
+  .toc a.is-active {
+    color: var(--fg);
+    border-left-color: var(--fg);
+  }
+
+  /* Desktop: section list sits beside the text and stays in view while reading. */
+  @media (min-width: 1024px) {
+    main {
+      max-width: 920px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      column-gap: 48px;
+      align-items: start;
+    }
+
+    .toc {
+      display: block;
+      position: sticky;
+      top: 2rem;
+    }
+  }
+
   @media (max-width: 600px) {
     main {
       padding: var(--space-4) var(--space-2) var(--space-5);
@@ -130,6 +216,10 @@ const { Content } = await render(entry);
    * Case study body spacing. Blocks inside .prose sit one step apart,
    * sections get a larger break, and each section label sits just above its heading.
    */
+  .prose {
+    counter-reset: section;
+  }
+
   .prose > * + * {
     margin-top: var(--space-2);
   }
@@ -140,9 +230,22 @@ const { Content } = await render(entry);
   }
 
   .prose h2 {
+    counter-increment: section;
     font-size: 1.375rem;
     line-height: 1.2;
     margin-top: var(--space-5);
+    scroll-margin-top: 2rem;
+  }
+
+  /* Section number, e.g. 01, shown before each heading. */
+  .prose h2::before {
+    content: counter(section, decimal-leading-zero);
+    display: inline-block;
+    min-width: 2.2em;
+    font-size: 0.8em;
+    font-weight: 500;
+    color: var(--muted);
+    vertical-align: 0.15em;
   }
 
   /* Section label, e.g. DISCOVERY, placed above the next heading. Image paragraphs are excluded. */
@@ -196,7 +299,13 @@ const { Content } = await render(entry);
     color: var(--muted);
   }
 
-  /* Screens and diagrams share one treatment: full column width, same radius and border. */
+  /* Visuals fill the text column so images, captions, and headings share one left edge. */
+  .prose figure {
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+
   .prose img {
     display: block;
     width: 100%;
@@ -207,13 +316,6 @@ const { Content } = await render(entry);
   }
 
   .prose p:has(> img) {
-    margin-bottom: 0;
-  }
-
-  /* Visuals fill the text column so images, captions, and headings share one left edge. */
-  .prose figure {
-    margin-left: 0;
-    margin-right: 0;
     margin-bottom: 0;
   }
 
@@ -236,6 +338,116 @@ const { Content } = await render(entry);
     .prose .pair {
       grid-template-columns: 1fr;
     }
+  }
+
+  /* Stat row: neutral number cards for the results a case study reports. */
+  .prose .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+  }
+
+  .prose .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--space-2);
+    background: var(--surface);
+    border-radius: 8px;
+  }
+
+  .prose .stat-value {
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--fg);
+  }
+
+  .prose .stat-label {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* Key decisions: each decision becomes a card. */
+  .prose .decisions ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: var(--space-1);
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .prose .decisions li {
+    padding: var(--space-2);
+    background: var(--surface);
+    border-radius: 8px;
+    line-height: 1.55;
+  }
+
+  .prose .decisions table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: var(--space-1);
+    width: 100%;
+    margin: 0;
+  }
+
+  .prose .decisions thead {
+    display: none;
+  }
+
+  .prose .decisions tbody {
+    display: contents;
+  }
+
+  .prose .decisions tr {
+    display: block;
+    padding: var(--space-2);
+    background: var(--surface);
+    border-radius: 8px;
+  }
+
+  .prose .decisions td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: none;
+    white-space: normal;
+  }
+
+  .prose .decisions td:first-child {
+    padding-right: 0;
+    margin-bottom: 6px;
+  }
+
+  /* Outcome: a light panel that holds the result, its stats, and the label above it. */
+  .prose .outcome {
+    margin-top: var(--space-5);
+    padding: var(--space-3);
+    background: var(--surface);
+    border-radius: 8px;
+  }
+
+  .prose .outcome > :first-child {
+    margin-top: 0;
+  }
+
+  .prose .outcome > * + * {
+    margin-top: var(--space-2);
+  }
+
+  .prose .outcome h2 {
+    margin-top: var(--space-1);
+  }
+
+  .prose .outcome .stats {
+    margin-top: var(--space-3);
+  }
+
+  .prose .outcome .stat {
+    background: var(--bg);
   }
 
   .prose table {
@@ -277,3 +489,26 @@ const { Content } = await render(entry);
     color: var(--fg);
   }
 </style>
+
+<script>
+  // Highlight the section list entry for the heading currently in view (desktop only).
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  const tocTargets = tocLinks
+    .map((link) => document.getElementById(link.getAttribute("href")?.slice(1) ?? ""))
+    .filter((target): target is HTMLElement => target !== null);
+
+  if (tocTargets.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          tocLinks.forEach((link) => {
+            link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+          });
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px" },
+    );
+    tocTargets.forEach((target) => observer.observe(target));
+  }
+</script>

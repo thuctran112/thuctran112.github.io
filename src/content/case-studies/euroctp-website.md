@@ -36,6 +36,13 @@ DISCOVERY
 
 Rather than user research, this project relied on an audit: working alongside a UX researcher, I went through existing materials and stakeholder requirements to clarify constraints across personas, then defined the information architecture and built a first version of the website's structure and dashboard.
 
+<div class="stats">
+
+<div class="stat"><span class="stat-value">7</span><span class="stat-label">Personas the site served</span></div>
+<div class="stat"><span class="stat-value">3</span><span class="stat-label">Core screens designed</span></div>
+
+</div>
+
 
 ## My contribution
 
@@ -47,9 +54,14 @@ Rather than user research, this project relied on an audit: working alongside a 
 
 ## Key decisions
 
+<div class="decisions">
+
+
 - **Investment by strategic value:** Prioritized design effort on pages with the highest regulatory and revenue impact (homepage, instrument page) while templating supporting sections.
 - **One page, multiple views:** Built separate navigation paths for institutional users while keeping core market data pages shared. Added a complexity toggle so the instrument page scaled from retail to professional-grade in one structure.
 - **Sustainability constraint:** Balanced real-time data delivery with carbon footprint goals by adding user controls (adjustable refresh rates, dark mode) for data consumption.
+
+</div>
 
 
 SOLUTION
@@ -62,11 +74,15 @@ SOLUTION
 - **Supporting screens**: covering the site's other primary purposes (institutional services, production status, market data, education)
 - Designed to WCAG 2.2 accessibility standards throughout, and built core data components with future reuse in mind, as the foundation for a possible future paid "trading dashboard" product
 
+<div class="outcome">
+
 OUTCOME
 
 ## Shipped with strong client feedback
 
 The project shipped and was handed off at the end of the client engagement, with strong positive feedback from EuroCTP.
+
+</div>
 
 REFLECTION
 

@@ -40,9 +40,14 @@ This project relied on accessibility research rather than user interviews. I tes
 
 ## Key decisions
 
+<div class="decisions">
+
+
 - **Dedicated palette for data viz:** The existing palette failed contrast requirements. I advocated for building a new, accessible palette rather than working around the limitation.
 - **Stakeholder alignment:** Engineering wanted to keep the old colors. I reframed the issue as a compliance risk and walked them through testing to get buy-in for the new system.
 - **Scoping to contrast:** Full colorblind-safe encoding wasn't feasible in all components. I scoped to contrast compliance and used legends/labels as supplements.
+
+</div>
 
 
 SOLUTION
@@ -53,11 +58,23 @@ SOLUTION
 - **Figma library and guidelines**: documented for other designers to adopt independently
 - **Dark mode support**: built into the same system rather than as an afterthought
 
+<div class="outcome">
+
 OUTCOME
 
 ## Adopted across 3 products
 
 Developers used the new system to build charts and components that met the contrast standards we tested against. The palette was adopted across 3 internal products, with positive feedback from internal teams.
+
+<div class="stats">
+
+<div class="stat"><span class="stat-value">3</span><span class="stat-label">Internal products using the palette</span></div>
+<div class="stat"><span class="stat-value">16</span><span class="stat-label">Base colors</span></div>
+<div class="stat"><span class="stat-value">10+</span><span class="stat-label">Shades per color</span></div>
+
+</div>
+
+</div>
 
 REFLECTION
 

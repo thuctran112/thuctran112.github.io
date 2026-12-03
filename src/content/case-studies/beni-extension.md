@@ -28,6 +28,14 @@ DISCOVERY
 
 Working directly with Beni's two co-founders over three weeks, our team of 3 designers ran 16 user interviews and 7 usability walkthroughs of the existing extension, alongside a competitive analysis of 9 similar tools, to identify where the current experience was breaking down before proposing changes.
 
+<div class="stats">
+
+<div class="stat"><span class="stat-value">16</span><span class="stat-label">User interviews</span></div>
+<div class="stat"><span class="stat-value">7</span><span class="stat-label">Usability walkthroughs</span></div>
+<div class="stat"><span class="stat-value">9</span><span class="stat-label">Similar tools reviewed</span></div>
+
+</div>
+
 
 ## My contribution
 
@@ -39,10 +47,15 @@ Working directly with Beni's two co-founders over three weeks, our team of 3 des
 
 ## Key decisions
 
+<div class="decisions">
+
+
 - **Research-driven filters:** Research showed users needed more filtering options than the original design. I expanded the filter system to match how users actually wanted to narrow results.
 - **Mobile patterns in an extension:** Since the extension is mobile-sized, I applied mobile filter patterns instead of desktop conventions for better scannability.
 - **Simplify after testing:** Usability testing revealed the design felt cluttered. The team removed structural elements and added whitespace to reduce distraction.
 - **Tone and color for non-intrusive popup:** Used white + light pink for the reminder popup to feel soft and non-pushy, with a clear CTA button.
+
+</div>
 
 
 SOLUTION
@@ -53,11 +66,15 @@ SOLUTION
 - **Save/favorites feature and redesigned item cards**: bigger product photos, reorganized information, and a "best match" indicator for faster scanning
 - **Popup reminder**: designed, prototyped, and tested end-to-end, balancing visibility with a non-intrusive tone
 
+<div class="outcome">
+
 OUTCOME
 
 ## Outcome
 
 The team presented the final design to Beni's co-founders, who approved the direction for the product's upcoming beta launch. Beni's team later shared this feedback: "Our team did a tremendous job designing screens for our Beta. They asked great questions, took feedback and iterated on it."
+
+</div>
 
 REFLECTION
 
