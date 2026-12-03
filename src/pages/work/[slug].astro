@@ -270,23 +270,23 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     margin-top: 0;
   }
 
+  /* Section heading. Sections within a phase sit close together; the phase label sets the larger break. */
   .prose h2 {
     counter-increment: section;
-    font-size: 1.375rem;
-    line-height: 1.2;
-    margin-top: var(--space-5);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--fg);
+    margin-top: var(--space-3);
     scroll-margin-top: 2rem;
   }
 
-  /* Section number, e.g. 01, shown before each heading. */
+  /* Section number, e.g. 01, inline before the title in the same color. */
   .prose h2::before {
     content: counter(section, decimal-leading-zero);
-    display: inline-block;
-    min-width: 2.2em;
-    font-size: 0.8em;
+    margin-right: 0.6em;
     font-weight: 500;
-    color: var(--muted);
-    vertical-align: 0.15em;
+    color: inherit;
   }
 
   /* Phase label, e.g. Discovery, with a short accent bar under it. Written in capitals in
@@ -294,11 +294,11 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
   .prose p:has(+ h2):not(:has(img)) {
     margin-top: var(--space-5);
     margin-bottom: 0;
-    font-size: 1rem;
-    line-height: 1.3;
+    font-size: 1.375rem;
+    line-height: 1.2;
     text-transform: lowercase;
     color: var(--accent-text, var(--fg));
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .prose p:has(+ h2):not(:has(img))::first-letter {
@@ -310,13 +310,13 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     display: block;
     width: 2rem;
     height: 3px;
-    margin-top: 4px;
+    margin-top: 6px;
     border-radius: 2px;
     background: var(--accent, var(--muted));
   }
 
   .prose p:has(+ h2):not(:has(img)) + h2 {
-    margin-top: var(--space-1);
+    margin-top: 1.25rem;
   }
 
   .prose h3 {
@@ -494,7 +494,7 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
   }
 
   .prose .outcome h2 {
-    margin-top: var(--space-1);
+    margin-top: 1.25rem;
   }
 
   .prose .outcome .stats {
