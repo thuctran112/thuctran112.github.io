@@ -28,9 +28,21 @@ DISCOVERY
 
 Working under a fixed deadline with one designer for most of the project, I partnered with the UX researcher who led it to interview 21 users across five departments, synthesized through affinity mapping into a journey map. We also visited a Swift operations site to observe workflows directly. As the deadline approached, I shifted to building a shared design system so the team could move from validated workflows straight into production-ready mockups.
 
+<figure>
+
 ![The approach](../../assets/case-studies/swift/the-approach%20/The%20approach.jpg)
 
+<figcaption>Swift intermodal yard visit, and the journey mapping sessions that followed.</figcaption>
+
+</figure>
+
+<figure class="wide">
+
 ![Journey map](../../assets/case-studies/swift/key-decisions/scoping%20/CS%20Karla%20-%20User%20Journey%20Map%20v2.jpg)
+
+<figcaption>Journey map of the load lifecycle, from customer request to delivery, with pain points for each phase.</figcaption>
+
+</figure>
 
 ## My contribution
 
@@ -55,10 +67,21 @@ IDEATION
 ## Prioritizing features strategically
 
 
+<figure>
+
 ![Swift ideation 2](../../assets/case-studies/swift/ideation/swift-ideation%202.jpg)
 
+<figcaption>Drag and drop flow: what happens when a load is dropped on a driver who is already booked.</figcaption>
+
+</figure>
+
+<figure>
+
 ![Swift ideation 3](../../assets/case-studies/swift/ideation/swift-ideation%203.jpg)
-<p class="caption">Drag and drop interaction for planning exploration</p>
+
+<figcaption>Load list and driver list layouts, tested against driver availability windows.</figcaption>
+
+</figure>
 
 
 
@@ -74,21 +97,43 @@ SOLUTION
 
 ### Order Details Redesign
 
-**Before:** Legacy system (green-on-black terminal interface)
+<div class="pair">
+
+<figure>
 
 ![Legacy order screen](../../assets/case-studies/swift/before-after/Order%20Details-before.png)
 
-**After:** Modern interface (clean UI with map, forms, and data)
+<figcaption>Before: the legacy order screen, a green-on-black terminal interface.</figcaption>
+
+</figure>
+
+<figure>
 
 ![Modern order screen](../../assets/case-studies/swift/before-after/Order%20Details-after.jpg)
 
+<figcaption>After: the modern order screen, with map, forms, and data in one view.</figcaption>
+
+</figure>
+
+</div>
+
 ### Planning Redesign
 
-**Designed interface** (modern planning dashboard with drag-and-drop scheduling)
+<figure class="wide">
 
 ![Planning redesign screen 1](../../assets/case-studies/swift/the-solution/planning-1.png)
 
+<figcaption>Preplan dashboard: loads and drivers on a 12-hour timeline, with a live map beside them.</figcaption>
+
+</figure>
+
+<figure>
+
 ![Planning redesign screen 2](../../assets/case-studies/swift/the-solution/planning-3.png)
+
+<figcaption>Edit plan: each stop with its ETA, and the driver's route on the map.</figcaption>
+
+</figure>
 
 
 OUTCOME

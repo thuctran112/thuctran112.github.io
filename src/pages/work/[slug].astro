@@ -210,12 +210,38 @@ const { Content } = await render(entry);
     margin-bottom: 0;
   }
 
-  .prose .caption {
+  .prose figure {
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+
+  .prose figcaption {
     margin-top: var(--space-1);
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--muted);
-    text-align: center;
+  }
+
+  /* Key screens and diagrams break out of the text column for more room. */
+  .prose figure.wide {
+    width: min(900px, 92vw);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Side-by-side comparisons, stacked on small screens. */
+  .prose .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    align-items: start;
+  }
+
+  @media (max-width: 600px) {
+    .prose .pair {
+      grid-template-columns: 1fr;
+    }
   }
 
   .prose table {
