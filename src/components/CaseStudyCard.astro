@@ -148,6 +148,18 @@ const {
     opacity: 1;
   }
 
+  /* Touch screens have no hover, so show the details on the card itself. */
+  @media (hover: none) {
+    .card-metadata {
+      opacity: 1;
+    }
+
+    .card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .card:hover,
     .card:focus-visible {

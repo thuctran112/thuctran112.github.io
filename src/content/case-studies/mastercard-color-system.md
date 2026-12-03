@@ -60,7 +60,7 @@ IDEATION
 
 OUTCOME
 
-## Adopted across 3 products, fully compliant
+## Adopted across 3 products
 
 Developers used the new system to build charts and components, passing all accessibility testing. The palette was adopted across 3 internal products, with positive feedback from internal teams.
 
