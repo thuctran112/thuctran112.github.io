@@ -29,7 +29,8 @@ bodyLines.forEach((line, index) => {
     headingsSeen += 1;
     return;
   }
-  if (/^[A-Z]{3,}$/.test(line.trim())) {
+  // Reflection stays on the page but is left out of the section list.
+  if (/^[A-Z]{3,}$/.test(line.trim()) && line.trim() !== "REFLECTION") {
     const next = bodyLines.slice(index + 1).find((candidate) => candidate.trim() !== "");
     const target = h2s[headingsSeen];
     if (next?.startsWith("## ") && target) {
