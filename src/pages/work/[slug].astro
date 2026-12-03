@@ -50,7 +50,6 @@ const { Content } = await render(entry);
   </main>
 </Layout>
 
-<!-- Rest of the styles and scripts stay exactly the same -->
 <style>
   main {
     max-width: 720px;
@@ -127,50 +126,51 @@ const { Content } = await render(entry);
 </style>
 
 <style is:global>
-  .prose {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  /*
+   * Case study body spacing. Blocks inside .prose sit one step apart,
+   * sections get a larger break, and each section label sits just above its heading.
+   */
+  .prose > * + * {
+    margin-top: var(--space-2);
+  }
+
+  .prose > :first-child,
+  .prose > p:has(+ h2):first-child {
+    margin-top: 0;
   }
 
   .prose h2 {
     font-size: 1.375rem;
-    margin-bottom: 0;
     line-height: 1.2;
     margin-top: var(--space-5);
   }
 
-  .prose h2:first-of-type,
-  .prose p:has(+ h2) + h2 {
-    margin-top: 0;
-  }
-
-  .prose h2 + p {
-    margin-top: -0.5rem;
-  }
-
+  /* Section label, e.g. DISCOVERY, placed above the next heading. */
   .prose p:has(+ h2) {
+    margin-top: var(--space-5);
+    margin-bottom: 0;
     font-size: 0.75rem;
+    line-height: 1.2;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #5a7cfc;
     font-weight: 600;
-    margin-bottom: -0.75rem;
-    margin-top: var(--space-5) !important;
   }
 
-  .prose p:has(+ h2):first-of-type {
-    margin-top: 0 !important;
+  .prose p:has(+ h2) + h2 {
+    margin-top: var(--space-1);
+  }
+
+  .prose h3 {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    margin-top: var(--space-4);
   }
 
   .prose p,
   .prose li {
     font-size: 1rem;
     line-height: 1.65;
-  }
-
-  .prose p + p {
-    margin-top: var(--space-2);
   }
 
   .prose strong {
@@ -196,10 +196,33 @@ const { Content } = await render(entry);
     color: var(--muted);
   }
 
+  /* Screens and diagrams share one treatment: full column width, same radius and border. */
+  .prose img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .prose p:has(> img) {
+    margin-bottom: 0;
+  }
+
+  .prose .caption {
+    margin-top: var(--space-1);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: center;
+  }
+
   .prose table {
     width: 100%;
     border-collapse: collapse;
-    margin: var(--space-4) 0;
+    margin-top: var(--space-3);
+    margin-bottom: 0;
   }
 
   .prose th {
@@ -233,76 +256,4 @@ const { Content } = await render(entry);
     line-height: 1.6;
     color: var(--fg);
   }
-
-  /* Planning carousel styles */
-  .prose p:has(img) + p:has(img) {
-    margin-top: -1rem !important;
-  }
-
-  .prose img[alt*="Planning dashboard overview"],
-  .prose img[alt*="Load assignment"],
-  .prose img[alt*="Drag-and-drop"],
-  .prose img[alt*="Timeline and status"],
-  .prose img[alt*="Order details and live"] {
-    height: 450px;
-    background: var(--surface);
-    border-radius: 4px;
-    display: block;
-  }
-
-  @media (max-width: 600px) {
-    .prose img[alt*="Planning dashboard overview"],
-    .prose img[alt*="Load assignment"],
-    .prose img[alt*="Drag-and-drop"],
-    .prose img[alt*="Timeline and status"],
-    .prose img[alt*="Order details and live"] {
-      height: 280px;
-    }
-  }
-
 </style>
-
-<script>
-  function initCarousel(carouselId) {
-    const carousel = document.getElementById(carouselId);
-    if (!carousel) return;
-
-    const container = carousel.parentElement;
-    const slides = carousel.querySelectorAll('.carousel-slide');
-    const prevBtn = container.querySelector('.carousel-btn-prev');
-    const nextBtn = container.querySelector('.carousel-btn-next');
-    const dots = container.querySelectorAll('.carousel-dot');
-
-    let currentIndex = 0;
-
-    function showSlide(index) {
-      slides.forEach((slide, i) => {
-        slide.classList.toggle('active', i === index);
-      });
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === index);
-      });
-      currentIndex = index;
-    }
-
-    function nextSlide() {
-      showSlide((currentIndex + 1) % slides.length);
-    }
-
-    function prevSlide() {
-      showSlide((currentIndex - 1 + slides.length) % slides.length);
-    }
-
-    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => showSlide(index));
-    });
-  }
-
-  // Initialize all carousels
-  document.addEventListener('DOMContentLoaded', () => {
-    initCarousel('planning-carousel');
-  });
-</script>

@@ -56,10 +56,9 @@ IDEATION
 
 
 ![Swift ideation 2](../../assets/case-studies/swift/ideation/swift-ideation%202.jpg)
+
 ![Swift ideation 3](../../assets/case-studies/swift/ideation/swift-ideation%203.jpg)
-<div style="text-align: center; margin-top: -0.75rem;">
-Drag and drop interaction for planning exploration
-</div>
+<p class="caption">Drag and drop interaction for planning exploration</p>
 
 
 
@@ -73,17 +72,20 @@ SOLUTION
 
 
 
-<h3 style="margin-top: 3rem;">Order Details Redesign</h3>
+### Order Details Redesign
 
 **Before:** Legacy system (green-on-black terminal interface)
+
 ![Legacy order screen](../../assets/case-studies/swift/before-after/Order%20Details-before.png)
 
 **After:** Modern interface (clean UI with map, forms, and data)
+
 ![Modern order screen](../../assets/case-studies/swift/before-after/Order%20Details-after.jpg)
 
-<h3 style="margin-top: 3rem;">Planning Redesign</h3>
+### Planning Redesign
 
 **Designed interface** (modern planning dashboard with drag-and-drop scheduling)
+
 ![Planning redesign screen 1](../../assets/case-studies/swift/the-solution/planning-1.png)
 
 ![Planning redesign screen 2](../../assets/case-studies/swift/the-solution/planning-3.png)
