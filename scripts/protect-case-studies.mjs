@@ -39,7 +39,7 @@ for (const slug of protectedSlugs) {
       "--template-title",
       "Melody Tran's Portfolio",
       "--template-instructions",
-      "Peek behind the curtain to see my design work.",
+      "A collection of ideas brought to life.",
       "--template-button",
       "Submit",
       "--template-placeholder",
