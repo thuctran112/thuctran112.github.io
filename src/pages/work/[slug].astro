@@ -145,8 +145,8 @@ const { Content } = await render(entry);
     margin-top: var(--space-5);
   }
 
-  /* Section label, e.g. DISCOVERY, placed above the next heading. */
-  .prose p:has(+ h2) {
+  /* Section label, e.g. DISCOVERY, placed above the next heading. Image paragraphs are excluded. */
+  .prose p:has(+ h2):not(:has(img)) {
     margin-top: var(--space-5);
     margin-bottom: 0;
     font-size: 0.75rem;
@@ -157,7 +157,7 @@ const { Content } = await render(entry);
     font-weight: 600;
   }
 
-  .prose p:has(+ h2) + h2 {
+  .prose p:has(+ h2):not(:has(img)) + h2 {
     margin-top: var(--space-1);
   }
 
