@@ -200,11 +200,6 @@
                         autofocus
                     />
 
-                    <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
-                        <input id="staticrypt-remember" type="checkbox" name="remember" />
-                        /*[|template_remember|]*/0
-                    </label>
-
                     <button type="submit" class="staticrypt-button">/*[|template_button|]*/0</button>
                     <p id="staticrypt-error" class="staticrypt-error" role="alert"></p>
                 </form>
@@ -219,7 +214,6 @@
             // these variables will be filled when generating the file - the template format is '/*[|variable_name|]*/0'
             const staticryptInitiator = /*[|js_staticrypt|]*/ 0;
             const templateError = "/*[|template_error|]*/0",
-                isRememberEnabled = /*[|is_remember_enabled|]*/ 0,
                 staticryptConfig = /*[|staticrypt_config|]*/ 0;
 
             // you can edit these values to customize some of the behavior of StatiCrypt
@@ -243,21 +237,17 @@
                     document.getElementById("staticrypt_loading").classList.add("hidden");
                     document.getElementById("staticrypt_content").classList.remove("hidden");
                     document.getElementById("staticrypt-password").focus();
-
-                    if (isRememberEnabled) {
-                        document.getElementById("staticrypt-remember-label").classList.remove("hidden");
-                    }
                 }
             };
 
-            // handle password form submission
+            // handle password form submission. The password is always remembered, so visitors
+            // only enter it once per browser and every page of the site unlocks after that.
             document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
                 e.preventDefault();
 
-                const password = document.getElementById("staticrypt-password").value,
-                    isRememberChecked = document.getElementById("staticrypt-remember").checked;
+                const password = document.getElementById("staticrypt-password").value;
 
-                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
+                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, true);
 
                 if (!isSuccessful) {
                     document.getElementById("staticrypt-error").textContent = templateError;

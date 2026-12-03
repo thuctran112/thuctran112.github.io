@@ -1,27 +1,29 @@
-import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const contentDir = "src/content/case-studies";
-const distDir = "dist/work";
+// Encrypts every built HTML page with the same password, so the whole site
+// sits behind one gate. Because the password is remembered in the browser,
+// visitors enter it once and every other page opens without asking again.
+const distDir = "dist";
 const templatePath = "scripts/case-study-gate.html";
-
-const protectedSlugs = readdirSync(contentDir)
-  .filter((file) => file.endsWith(".md"))
-  .filter((file) => /^protected:\s*true\s*$/m.test(readFileSync(join(contentDir, file), "utf8")))
-  .map((file) => file.replace(/\.md$/, ""));
-
-if (protectedSlugs.length === 0) process.exit(0);
 
 const password = process.env.CASE_STUDY_PASSWORD;
 if (!password) {
-  console.error("CASE_STUDY_PASSWORD is not set. Refusing to publish unencrypted case studies.");
+  console.error("CASE_STUDY_PASSWORD is not set. Refusing to publish an unencrypted site.");
   process.exit(1);
 }
 
-for (const slug of protectedSlugs) {
-  const source = join(distDir, slug, "index.html");
+function findHtmlFiles(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return findHtmlFiles(path);
+    return entry.name.endsWith(".html") ? [path] : [];
+  });
+}
+
+for (const source of findHtmlFiles(distDir)) {
   const outDir = mkdtempSync(join(tmpdir(), "staticrypt-"));
 
   execFileSync(
@@ -46,8 +48,6 @@ for (const slug of protectedSlugs) {
       "Password",
       "--template-error",
       "Incorrect password. Try again or email me for access.",
-      "--template-remember",
-      "Remember me",
     ],
     { env: { ...process.env, STATICRYPT_PASSWORD: password }, stdio: "inherit" },
   );

@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/protect-case-studies.mjs",
+    "build": "astro build && node scripts/protect-site.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
