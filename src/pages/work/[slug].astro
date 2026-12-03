@@ -258,7 +258,7 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
    * sections get a larger break, and each section label sits just above its heading.
    */
   .prose {
-    counter-reset: section;
+    counter-reset: phase;
   }
 
   .prose > * + * {
@@ -281,9 +281,9 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     scroll-margin-top: 2rem;
   }
 
-  /* Section number, e.g. 01, inline before the title in the same color. */
+  /* Section number inside its phase, e.g. 2.1, inline before the title in the same color. */
   .prose h2::before {
-    content: counter(section, decimal-leading-zero);
+    content: counter(phase) "." counter(section);
     margin-right: 0.6em;
     font-weight: 500;
     color: inherit;
@@ -299,6 +299,8 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     text-transform: lowercase;
     color: var(--accent-text, var(--fg));
     font-weight: 500;
+    counter-increment: phase;
+    counter-reset: section;
   }
 
   .prose p:has(+ h2):not(:has(img))::first-letter {
