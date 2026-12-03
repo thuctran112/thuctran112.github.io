@@ -6,7 +6,7 @@ company: Mastercard
 logo: mastercard
 accent: "#eb051a"
 cover: mastercard-cover.jpg
-timeframe: "2025"
+timeframe: "2025–2026"
 role: UX designer
 collaboration: Design Lead, Engineering Team, Designer
 metadata: Turned compliance into design advantage
