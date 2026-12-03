@@ -289,16 +289,29 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     vertical-align: 0.15em;
   }
 
-  /* Section label, e.g. DISCOVERY, placed above the next heading. Image paragraphs are excluded. */
+  /* Phase label, e.g. Discovery, with a rule above it. Written in capitals in the
+     content, so it is lowercased here and only the first letter is capitalized. */
   .prose p:has(+ h2):not(:has(img)) {
     margin-top: var(--space-5);
     margin-bottom: 0;
-    font-size: 0.75rem;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
     line-height: 1.2;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-transform: lowercase;
     color: #5a7cfc;
     font-weight: 600;
+  }
+
+  .prose p:has(+ h2):not(:has(img))::first-letter {
+    text-transform: uppercase;
+  }
+
+  /* The first phase label starts the body, so it needs no rule above it. */
+  .prose > p:has(+ h2):first-child,
+  .prose .outcome > p:has(+ h2) {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .prose p:has(+ h2):not(:has(img)) + h2 {
