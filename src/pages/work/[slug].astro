@@ -169,29 +169,30 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     opacity: 0.7;
   }
 
+  /* Same size as body text. The active section is marked by a bar and dark text. */
   .toc-title {
     margin: 0 0 var(--space-1);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--fg);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--muted);
   }
 
   .toc ol {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Flush left with the title. The active section is bold and dark. */
   .toc a {
     display: block;
+    padding-left: 12px;
+    border-left: 2px solid transparent;
     color: var(--muted);
     font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.4;
     text-decoration: none;
     transition: color var(--duration-fast) var(--ease);
   }
@@ -202,19 +203,22 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
 
   .toc a.is-active {
     color: var(--fg);
-    font-weight: 600;
+    border-left-color: var(--fg);
   }
 
   /* Desktop: section list sits beside the text and stays in view while reading. */
+  /* Desktop: the page aligns to the header's left edge, the section list sits in the first column,
+     and the text column is capped at a comfortable reading width. */
   @media (min-width: 1024px) {
     main {
-      max-width: 1000px;
+      max-width: none;
+      margin: 0;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: 224px minmax(0, 1fr);
-      column-gap: 72px;
+      grid-template-columns: 200px minmax(0, 680px);
+      column-gap: 64px;
       align-items: start;
     }
 
@@ -223,7 +227,6 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
       position: sticky;
       top: 2rem;
     }
-
   }
 
   @media (max-width: 600px) {
