@@ -4,7 +4,7 @@ summary: Product design, UX research, systems thinking
 order: 1
 company: Swift
 logo: swift
-accent: "#4a5f74"
+accent: "#17468c"
 cover: swift-cover.jpg
 timeframe: "2022 to 2023"
 role: Product designer
