@@ -552,18 +552,27 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     .map((link) => document.getElementById(link.getAttribute("href")?.slice(1) ?? ""))
     .filter((target): target is HTMLElement => target !== null);
 
+  // The active entry is the last section whose heading has reached the top third of the
+  // screen. Before any heading gets there, the first entry stays active.
+  const updateActiveSection = () => {
+    const line = window.innerHeight * 0.33;
+    let activeIndex = 0;
+    tocTargets.forEach((target, index) => {
+      if (target.getBoundingClientRect().top <= line) activeIndex = index;
+    });
+    tocLinks.forEach((link, index) => {
+      link.classList.toggle("is-active", index === activeIndex);
+    });
+  };
+
   if (tocTargets.length > 0) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          tocLinks.forEach((link) => {
-            link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
-          });
-        });
-      },
-      { rootMargin: "-20% 0px -70% 0px" },
-    );
-    tocTargets.forEach((target) => observer.observe(target));
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateActiveSection);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    updateActiveSection();
   }
 </script>
