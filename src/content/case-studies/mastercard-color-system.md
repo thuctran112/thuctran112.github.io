@@ -1,5 +1,5 @@
 ---
-title: Accessible Design System
+title: Accessible Color System
 summary: Design systems, accessibility, data visualization
 order: 2
 company: Mastercard
@@ -31,8 +31,6 @@ DISCOVERY
 This project relied on accessibility research rather than user interviews. I tested contrast compliance against WCAG 2.1 AA using the WebAIM contrast checker, and worked directly with engineering on implementation.
 
 
-IDEATION
-
 ## My contribution
 *Research, design system, and governance*
 
@@ -44,12 +42,14 @@ IDEATION
 
 
 ## Key decisions
-*Critical choices that shaped the project direction*
+*Building a palette for data viz and aligning engineering*
 
 - **Dedicated palette for data viz:** The existing palette failed contrast requirements. I advocated for building a new, accessible palette rather than working around the limitation.
 - **Stakeholder alignment:** Engineering wanted to keep the old colors. I reframed the issue as a compliance risk and walked them through testing to get buy-in for the new system.
 - **Scoping to contrast:** Full colorblind-safe encoding wasn't feasible in all components. I scoped to contrast compliance and used legends/labels as supplements.
 
+
+SOLUTION
 
 ## The solution
 *Accessible color system with dark mode*

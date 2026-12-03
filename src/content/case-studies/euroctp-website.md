@@ -39,8 +39,6 @@ DISCOVERY
 Rather than user research, this project relied on an audit: working alongside a UX researcher, I went through existing materials and stakeholder requirements to clarify constraints across personas, then defined the information architecture and built a first version of the website's structure and dashboard.
 
 
-IDEATION
-
 ## My contribution
 *Information architecture and design system foundation*
 
@@ -57,6 +55,8 @@ IDEATION
 - **One page, multiple views:** Built separate navigation paths for institutional users while keeping core market data pages shared. Added a complexity toggle so the instrument page scaled from retail to professional-grade in one structure.
 - **Sustainability constraint:** Balanced real-time data delivery with carbon footprint goals by adding user controls (adjustable refresh rates, dark mode) for data consumption.
 
+
+SOLUTION
 
 ## The solution
 *Real-time data interface serving retail to professional users*

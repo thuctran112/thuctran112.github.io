@@ -1,5 +1,5 @@
 ---
-title: Planning System for Intermodal Logistics User
+title: Planning System for Intermodal Logistics
 summary: Product design, UX research, systems thinking
 order: 1
 company: Swift
@@ -19,11 +19,11 @@ protected: true
 CONTEXT
 
 ## The problem
-*Understanding the challenge and its business impact*
+*No single view of load status, plus a separate revenue risk*
 
 At Swift, customer service reps had no reliable way to track a load's status. They had to check three or more separate systems, and often learned about delays only when a customer called, costing hours of avoidable rework each week. Research also surfaced a separate revenue risk: missing proof-of-delivery uploads.
 
-RESEARCH
+DISCOVERY
 
 ## The approach
 *Research, synthesis, and design system foundation*
@@ -35,7 +35,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 ![Journey map](../../assets/case-studies/swift/key-decisions/scoping%20/CS%20Karla%20-%20User%20Journey%20Map%20v2.jpg)
 
 ## My contribution
-*My specific role and responsibilities in the project*
+*Research synthesis, scoping, the design system, and the planning workflow*
 
 - Conducted research and synthesis alongside the UX researcher: conducted interviews, built the journey map, and identified the core problem and a separate revenue-risk finding
 - Made the scoping call to flag the revenue-risk finding rather than expand the project
@@ -46,7 +46,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 
 ## Key decisions
-*Critical choices that shaped the project direction*
+*Scoping, buy vs. build, and making the timeline a tool*
 
 | | |
 |---|---|
@@ -95,12 +95,12 @@ SOLUTION
 
 OUTCOME
 
-## Results achieved and impact measured
+## Pain points addressed, and what happened after
 
 Our design addressed 80% of the identified pain points for customer service, 45% for planners, and 36% for driver managers, with reduced workflow complexity in order entry, plan assignment, search, and planning. The project was paused before launch due to company-wide cuts. In usability testing, users and the product owner responded positively to the timeline, alerts, and drag-and-drop planning, all seen as faster and clearer than the legacy workflow.
 
 REFLECTION
 
-## Key learnings and what I'd do differently
+## What I'd scope differently
 
 I'd scope this differently: focus early on the highest-revenue-risk problem instead of redesigning the full workflow at once. Doing everything in parallel created real overhead and, at times, overwhelmed the PO and stakeholders. A leaner, phased approach would have reduced that strain and gotten something in front of users sooner.

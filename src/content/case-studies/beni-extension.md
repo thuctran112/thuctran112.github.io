@@ -19,22 +19,20 @@ protected: false
 CONTEXT
 
 ## The problem
-*Understanding the challenge and its business impact*
+*Users forgot the extension and gave up on long, hard-to-filter results*
 
 Users only opened Beni's extension when they happened to remember it existed, and gave up quickly once they did, faced with a long, hard-to-filter list of results. For Beni, this was a retention and usage problem: reducing the number of steps to find a genuinely good match was directly tied to whether users kept coming back.
 
 DISCOVERY
 
 ## The approach
-*Research and strategy to address the problem*
+*Interviews, usability walkthroughs, and a review of 9 competitors*
 
 Working directly with Beni's two co-founders over three weeks, our team of 3 designers ran 16 user interviews and 7 usability walkthroughs of the existing extension, alongside a competitive analysis of 9 similar tools, to identify where the current experience was breaking down before proposing changes.
 
 
-IDEATION
-
 ## My contribution
-*My specific role and responsibilities in the project*
+*Redesign, prototyping, and the popup reminder*
 
 - Led the redesign and prototyping end-to-end
 - Led the filter system redesign
@@ -43,7 +41,7 @@ IDEATION
 
 
 ## Key decisions
-*Critical choices that shaped the project direction*
+*Choices behind the filters, layout, and popup*
 
 - **Research-driven filters:** Research showed users needed more filtering options than the original design. I expanded the filter system to match how users actually wanted to narrow results.
 - **Mobile patterns in an extension:** Since the extension is mobile-sized, I applied mobile filter patterns instead of desktop conventions for better scannability.
@@ -51,8 +49,10 @@ IDEATION
 - **Tone and color for non-intrusive popup:** Used white + light pink for the reminder popup to feel soft and non-pushy, with a clear CTA button.
 
 
+SOLUTION
+
 ## The solution
-*What was built and how it solved the problem*
+*Better filtering, clearer item cards, and a gentler reminder*
 
 - **Redesigned filter system**: mobile-inspired, expandable filtering by size, color, brand, and condition, replacing a size-only filter
 - **Save/favorites feature and redesigned item cards**: bigger product photos, reorganized information, and a "best match" indicator for faster scanning
@@ -61,13 +61,13 @@ IDEATION
 OUTCOME
 
 ## Outcome
-*Results achieved and impact measured*
+*Approved for the beta launch*
 
 The team presented the final design to Beni's co-founders, who approved the direction for the product's upcoming beta launch. Beni's team later shared this feedback: "Our team did a tremendous job designing screens for our Beta. They asked great questions, took feedback and iterated on it."
 
 REFLECTION
 
 ## Reflection
-*Key learnings and what I'd do differently*
+*What I'd validate earlier*
 
 Looking back, I'd have pushed for more research and usability testing specifically on the account and saved-preferences feature, which was designed with less validation than the filter and popup work.
