@@ -97,7 +97,7 @@ OUTCOME
 
 ## Results achieved and impact measured
 
-The redesign resolved most identified pain points: 80% for customer service, 45% for planners, 36% for driver managers, with reduced workflow complexity in order entry, plan assignment, search, and planning. The project was paused before launch due to company-wide cuts. In usability testing, users and the product owner responded positively to the timeline, alerts, and drag-and-drop planning, all seen as faster and clearer than the legacy workflow.
+Our design addressed 80% of the identified pain points for customer service, 45% for planners, and 36% for driver managers, with reduced workflow complexity in order entry, plan assignment, search, and planning. The project was paused before launch due to company-wide cuts. In usability testing, users and the product owner responded positively to the timeline, alerts, and drag-and-drop planning, all seen as faster and clearer than the legacy workflow.
 
 REFLECTION
 
