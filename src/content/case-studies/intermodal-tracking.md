@@ -36,7 +36,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 </figure>
 
-<figure class="wide">
+<figure>
 
 ![Journey map](../../assets/case-studies/swift/key-decisions/scoping%20/CS%20Karla%20-%20User%20Journey%20Map%20v2.jpg)
 
@@ -119,7 +119,7 @@ SOLUTION
 
 ### Planning Redesign
 
-<figure class="wide">
+<figure>
 
 ![Planning redesign screen 1](../../assets/case-studies/swift/the-solution/planning-1.png)
 
