@@ -289,15 +289,13 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     vertical-align: 0.15em;
   }
 
-  /* Phase label, e.g. Discovery, with a rule above it. Written in capitals in the
-     content, so it is lowercased here and only the first letter is capitalized. */
+  /* Phase label, e.g. Discovery, with a short accent bar under it. Written in capitals in
+     the content, so it is lowercased here and only the first letter is capitalized. */
   .prose p:has(+ h2):not(:has(img)) {
     margin-top: var(--space-5);
     margin-bottom: 0;
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--border);
-    font-size: 0.875rem;
-    line-height: 1.2;
+    font-size: 1rem;
+    line-height: 1.3;
     text-transform: lowercase;
     color: #5a7cfc;
     font-weight: 600;
@@ -307,11 +305,14 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     text-transform: uppercase;
   }
 
-  /* The first phase label starts the body, so it needs no rule above it. */
-  .prose > p:has(+ h2):first-child,
-  .prose .outcome > p:has(+ h2) {
-    padding-top: 0;
-    border-top: 0;
+  .prose p:has(+ h2):not(:has(img))::after {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 3px;
+    margin-top: var(--space-1);
+    border-radius: 2px;
+    background: currentColor;
   }
 
   .prose p:has(+ h2):not(:has(img)) + h2 {
