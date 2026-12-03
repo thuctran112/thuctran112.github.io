@@ -187,13 +187,13 @@ const sections = headings.filter((heading) => heading.depth === 2);
   /* Desktop: section list sits beside the text and stays in view while reading. */
   @media (min-width: 1024px) {
     main {
-      max-width: 920px;
+      max-width: 1000px;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: 160px minmax(0, 1fr);
-      column-gap: 48px;
+      grid-template-columns: 224px minmax(0, 1fr);
+      column-gap: 72px;
       align-items: start;
     }
 
@@ -201,6 +201,16 @@ const sections = headings.filter((heading) => heading.depth === 2);
       display: block;
       position: sticky;
       top: 2rem;
+    }
+
+    .toc a {
+      font-size: 0.8125rem;
+      line-height: 1.35;
+      padding-left: 10px;
+    }
+
+    .toc ol {
+      gap: 4px;
     }
   }
 
