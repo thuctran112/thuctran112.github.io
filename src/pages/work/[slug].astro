@@ -17,19 +17,40 @@ if (!entry) {
 }
 
 const { Content, headings } = await render(entry);
-const sections = headings.filter((heading) => heading.depth === 2);
+const h2s = headings.filter((heading) => heading.depth === 2);
+
+// Phase labels (CONTEXT, DISCOVERY, SOLUTION, ...) each sit above a heading.
+// The section list shows one entry per label, linking to the heading below it.
+const phases: { label: string; slug: string }[] = [];
+const bodyLines = (entry.body ?? "").split("\n");
+let headingsSeen = 0;
+bodyLines.forEach((line, index) => {
+  if (line.startsWith("## ")) {
+    headingsSeen += 1;
+    return;
+  }
+  if (/^[A-Z]{3,}$/.test(line.trim())) {
+    const next = bodyLines.slice(index + 1).find((candidate) => candidate.trim() !== "");
+    const target = h2s[headingsSeen];
+    if (next?.startsWith("## ") && target) {
+      phases.push({ label: line.trim(), slug: target.slug });
+    }
+  }
+});
+
+const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCase();
 ---
 
 <Layout title={`${entry.data.title} — Melody Tran`}>
   <main>
     <div class="layout">
-      {sections.length > 0 && (
+      {phases.length > 0 && (
         <nav class="toc" aria-label="On this page">
           <p class="toc-title">On this page</p>
           <ol>
-            {sections.map((section) => (
+            {phases.map((phase) => (
               <li>
-                <a href={`#${section.slug}`}>{section.text}</a>
+                <a href={`#${phase.slug}`}>{sentenceCase(phase.label)}</a>
               </li>
             ))}
           </ol>
