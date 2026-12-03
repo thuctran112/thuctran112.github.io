@@ -207,23 +207,38 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
   }
 
   /* Desktop: section list sits beside the text and stays in view while reading. */
-  /* Desktop: the page aligns to the header's left edge, the section list sits in the first column,
-     and the text column is capped at a comfortable reading width. */
+  /* Desktop: the text column is centered on the page at a comfortable reading width. */
   @media (min-width: 1024px) {
     main {
       max-width: none;
       margin: 0;
     }
 
+    .content {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+  }
+
+  /* Wide desktop: the section list sits in the left gutter, aligned with the header name,
+     while the text stays centered. */
+  @media (min-width: 1280px) {
     .layout {
       display: grid;
-      grid-template-columns: 200px minmax(0, 680px);
-      column-gap: 64px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr);
+    }
+
+    .content {
+      grid-column: 2;
+      margin: 0;
     }
 
     .toc {
       display: block;
+      grid-column: 1;
+      justify-self: start;
+      align-self: start;
+      width: 200px;
       position: sticky;
       top: 2rem;
     }
