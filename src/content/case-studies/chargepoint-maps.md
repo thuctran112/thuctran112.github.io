@@ -43,6 +43,7 @@ Led the competitive analysis research, and led the map redesign work on how stat
 *Designing reliability despite host-owned data limitations*
 
 - **Working with host-owned data:** Most stations are owned by third-party hosts, so data consistency and naming are outside ChargePoint's control. The design focused on reliably communicating availability and charge speed while downplaying unreliable details.
+- **Focus on three data points:** Competitor research showed that charge speed (fast vs. slow), station count at a location, and real-time availability were the most consistent, highest-value data points, so the design put those first.
 
 
 ## The solution

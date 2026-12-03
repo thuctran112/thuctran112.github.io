@@ -6,7 +6,7 @@ company: Mastercard
 logo: mastercard
 accent: "#eb051a"
 cover: mastercard-cover.jpg
-timeframe: "2025–2026"
+timeframe: "2025 to 2026"
 role: UX designer
 collaboration: Design Lead, Engineering Team, Designer
 metadata: Turned compliance into design advantage
@@ -62,7 +62,7 @@ OUTCOME
 
 ## Adopted across 3 products
 
-Developers used the new system to build charts and components, passing all accessibility testing. The palette was adopted across 3 internal products, with positive feedback from internal teams.
+Developers used the new system to build charts and components that met the contrast standards we tested against. The palette was adopted across 3 internal products, with positive feedback from internal teams.
 
 REFLECTION
 

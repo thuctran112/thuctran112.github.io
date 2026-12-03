@@ -1,12 +1,12 @@
 ---
-title: Planning System for Intermodal Logistic User
+title: Planning System for Intermodal Logistics User
 summary: Product design, UX research, systems thinking
 order: 1
 company: Swift
 logo: swift
 accent: "#4a5f74"
 cover: swift-cover.jpg
-timeframe: "2022–2023"
+timeframe: "2022 to 2023"
 role: Product designer
 team: Software Engineer, Project Manager, UX Researcher, UI Designer
 metadata: Research-driven redesign • Complex logistics interface
@@ -52,7 +52,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 |---|---|
 | **01. Scoping** | Identified a revenue-risk finding (proof-of-delivery uploads) outside the project scope and flagged it separately to keep the team focused. |
 | **02. Buy vs. build** | Used Vue Material as the foundation, then built custom components (drag-and-drop planning, live map) to hit the deadline. |
-| **03. Timeline as a tool** | Extended the status timeline to let users mark status, message, and receive alerts—closing the communication gap. |
+| **03. Timeline as a tool** | Extended the status timeline to let users mark status, message, and receive alerts, closing the communication gap. |
 
 
 IDEATION

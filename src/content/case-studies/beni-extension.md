@@ -6,10 +6,10 @@ company: Beni
 logo: beni
 accent: "#f55b02"
 cover: beni-cover.jpg
-timeframe: "Nov 2021 – Feb 2022"
+timeframe: "Nov 2021 to Feb 2022"
 role: UX & visual designer, part of a 3-designer team (with 3 developers)
 team: 3 Designers, 3 Developers, 2 Founder Stakeholders
-metadata: Led 3-person design team • 16 user interviews
+metadata: Led filter and item card redesign • 16 user interviews
 projectType: Chrome browser extension, consumer product
 platform: Browser extension
 users: Online shoppers looking for secondhand alternatives while browsing retail sites
@@ -63,7 +63,7 @@ OUTCOME
 ## Outcome
 *Results achieved and impact measured*
 
-The team presented the final design to Beni's co-founders, who approved the direction for the product's upcoming beta launch. Beni's team later shared this feedback: "Our team did a tremendous job designing screens for our Beta. They asked great questions, took feedback and iterated on it, and did a lot of their own research independent of the research that we provided. They were thoughtful, hardworking, and excited to produce good work and see their work out in the world."
+The team presented the final design to Beni's co-founders, who approved the direction for the product's upcoming beta launch. Beni's team later shared this feedback: "Our team did a tremendous job designing screens for our Beta. They asked great questions, took feedback and iterated on it."
 
 REFLECTION
 

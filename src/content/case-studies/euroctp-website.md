@@ -12,7 +12,7 @@ collaboration: Project Manager, Engineering Team, UX Researcher
 metadata: Stakeholder-aligned • Enterprise platform redesign
 projectType: Institutional website / information architecture
 platform: Web
-users: Multiple distinct personas, corporate stakeholders, institutional clients, contributors, retail investors, and an educational/general audience
+users: Retail and institutional investors, corporate stakeholders, and regulators
 protected: true
 ---
 
@@ -23,7 +23,13 @@ CONTEXT
 
 EuroCTP's system captures real-time pre- and post-trade data from every trading and reporting venue across the EU, bringing it together in one place: a complete, immediate view of all EU share and ETF trades, including the consolidated best buy and sell orders available at any moment. Its business model, shaped by European regulation, offers competitive pricing for professional users and free access for retail.
 
-EuroCTP needed a single website serving several distinct audiences at once: explaining who the organization is, detailing services for institutional clients, explaining how the consolidated tape works, sharing production status, and providing market data and education to a retail audience with future revenue potential through advertising and paid features. In total, the site had to serve around seven distinct personas, ranging from retail investors with no financial background to institutional operators, academics, and regulators, across multiple European languages and countries. The business stakes were real: the site needed to build credibility and support the organization's positioning ahead of ESMA's official selection of the consolidated tape provider, within a tight initial investment.
+EuroCTP needed a single website that served several distinct audiences at once. It had to:
+
+- Explain who the organization is and detail services for institutional clients
+- Explain how the consolidated tape works and share production status
+- Give retail investors market data and education, with future revenue from advertising and paid features
+
+In total, the site served around seven distinct personas, from retail investors with no financial background to institutional operators, academics, and regulators, across multiple European languages and countries. The business stakes were real: the site needed to build credibility ahead of ESMA's official selection of the consolidated tape provider, within a tight initial investment.
 
 DISCOVERY
 
@@ -57,7 +63,7 @@ IDEATION
 
 - **Homepage and dashboard**: core structure designed to orient multiple distinct audiences, prioritized as the site's primary surface
 - **Instrument page**: the site's most data-dense screen, built with a complexity toggle so it could serve both retail and professional users from one structure
-- **Real-time data interactions**: designed color-coded update patterns for live market data changes, aiming for a distinctive, delightful feel within tight performance and "green IT" constraints
+- **Real-time data interactions**: designed color-coded update patterns for live market data changes, aiming for a distinctive feel within tight performance and "green IT" constraints
 - **Supporting screens**: covering the site's other primary purposes (institutional services, production status, market data, education)
 - Designed to WCAG 2.2 accessibility standards throughout, and built core data components with future reuse in mind, as the foundation for a possible future paid "trading dashboard" product
 
