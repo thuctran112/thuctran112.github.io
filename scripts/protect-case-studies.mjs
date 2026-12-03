@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 const contentDir = "src/content/case-studies";
 const distDir = "dist/work";
+const templatePath = "scripts/case-study-gate.html";
 
 const protectedSlugs = readdirSync(contentDir)
   .filter((file) => file.endsWith(".md"))
@@ -33,20 +34,20 @@ for (const slug of protectedSlugs) {
       "--short",
       "--remember",
       "30",
+      "-t",
+      templatePath,
       "--template-title",
-      "Melody Tran, Case Study",
+      "Melody Tran's Portfolio",
       "--template-instructions",
-      "Enter the password to view Melody's case studies. Need access? Email yenthuc.tran112@gmail.com.",
+      "Peek behind the curtain to see my design work.",
       "--template-button",
-      "UNLOCK",
+      "Submit",
       "--template-placeholder",
       "Password",
       "--template-error",
-      "Incorrect password",
-      "--template-color-primary",
-      "#14151a",
-      "--template-color-secondary",
-      "#ffffff",
+      "Incorrect password. Try again or email me for access.",
+      "--template-remember",
+      "Remember me",
     ],
     { env: { ...process.env, STATICRYPT_PASSWORD: password }, stdio: "inherit" },
   );
