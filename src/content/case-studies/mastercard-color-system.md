@@ -19,20 +19,17 @@ protected: true
 CONTEXT
 
 ## The problem
-*Accessibility failures across fragmented systems*
 
 Development teams regularly ran into accessibility contrast failures and inconsistent design across products, caused by disconnected, unmanaged internal design system libraries. This wasn't just a usability issue: accessibility compliance was something auditors actively checked for, making it a real business risk. My scope was to reconcile these libraries and create consistent, accessible color decisions across them.
 
 DISCOVERY
 
 ## The approach
-*Testing standards and building engineering alignment*
 
 This project relied on accessibility research rather than user interviews. I tested contrast compliance against WCAG 2.1 AA using the WebAIM contrast checker, and worked directly with engineering on implementation.
 
 
 ## My contribution
-*Research, design system, and governance*
 
 - Researched accessibility contrast standards and data visualization best practices
 - Pushed to move data visualization and interactive components off the existing color palette
@@ -42,7 +39,6 @@ This project relied on accessibility research rather than user interviews. I tes
 
 
 ## Key decisions
-*Building a palette for data viz and aligning engineering*
 
 - **Dedicated palette for data viz:** The existing palette failed contrast requirements. I advocated for building a new, accessible palette rather than working around the limitation.
 - **Stakeholder alignment:** Engineering wanted to keep the old colors. I reframed the issue as a compliance risk and walked them through testing to get buy-in for the new system.
@@ -52,7 +48,6 @@ This project relied on accessibility research rather than user interviews. I tes
 SOLUTION
 
 ## The solution
-*Accessible color system with dark mode*
 
 - **Accessible color system**: 16 base colors with at least 10 shades each, meeting contrast standards for interactive components and data visualization. Adoption required only updating existing color values, not rebuilding components, keeping implementation effort low for engineering.
 - **Figma library and guidelines**: documented for other designers to adopt independently

@@ -19,14 +19,12 @@ protected: true
 CONTEXT
 
 ## The problem
-*No single view of load status, plus a separate revenue risk*
 
 At Swift, customer service reps had no reliable way to track a load's status. They had to check three or more separate systems, and often learned about delays only when a customer called, costing hours of avoidable rework each week. Research also surfaced a separate revenue risk: missing proof-of-delivery uploads.
 
 DISCOVERY
 
 ## The approach
-*Research, synthesis, and design system foundation*
 
 Working under a fixed deadline with one designer for most of the project, I partnered with the UX researcher who led it to interview 21 users across five departments, synthesized through affinity mapping into a journey map. We also visited a Swift operations site to observe workflows directly. As the deadline approached, I shifted to building a shared design system so the team could move from validated workflows straight into production-ready mockups.
 
@@ -35,7 +33,6 @@ Working under a fixed deadline with one designer for most of the project, I part
 ![Journey map](../../assets/case-studies/swift/key-decisions/scoping%20/CS%20Karla%20-%20User%20Journey%20Map%20v2.jpg)
 
 ## My contribution
-*Research synthesis, scoping, the design system, and the planning workflow*
 
 - Conducted research and synthesis alongside the UX researcher: conducted interviews, built the journey map, and identified the core problem and a separate revenue-risk finding
 - Made the scoping call to flag the revenue-risk finding rather than expand the project
@@ -46,7 +43,6 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 
 ## Key decisions
-*Scoping, buy vs. build, and making the timeline a tool*
 
 | | |
 |---|---|
