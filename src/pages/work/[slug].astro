@@ -374,10 +374,74 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     border: none;
   }
 
-  /* Before and After share one image height, so their captions line up. */
-  .prose .pair img {
-    height: 240px;
+  /* Before and after slider: the after screen is revealed to the right of the handle.
+     Both screens share one box, so there are no separate edges to line up. */
+  .prose .compare {
+    --pos: 50%;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 8px;
+    touch-action: pan-y;
+  }
+
+  .prose .compare p {
+    margin: 0;
+  }
+
+  .prose .compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+  }
+
+  .prose .compare p + p img {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+
+  .prose .compare::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+  }
+
+  .prose .compare::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: var(--pos);
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .prose .compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 2;
+  }
+
+  .prose .compare:focus-within::after {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 0 3px var(--accent, var(--fg));
   }
 
   /* Numbered callouts placed over a screenshot. */
@@ -564,5 +628,14 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     window.addEventListener("resize", onScroll);
     updateActiveSection();
   }
+
+  // Before and after sliders: the range input moves the divider.
+  document.querySelectorAll<HTMLElement>(".compare").forEach((box) => {
+    const range = box.querySelector<HTMLInputElement>(".compare-range");
+    if (!range) return;
+    const update = () => box.style.setProperty("--pos", `${range.value}%`);
+    range.addEventListener("input", update);
+    update();
+  });
 
 </script>

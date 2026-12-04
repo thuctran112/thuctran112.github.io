@@ -100,25 +100,21 @@ SOLUTION
 
 ### Order Details Redesign
 
-<div class="pair">
-
 <figure>
+
+<div class="compare">
 
 ![Legacy order screen](../../assets/case-studies/swift/before-after/Order%20Details-before.png)
 
-<figcaption>Before: legacy terminal</figcaption>
-
-</figure>
-
-<figure>
-
 ![Modern order screen](../../assets/case-studies/swift/before-after/Order%20Details-after.jpg)
 
-<figcaption>After: unified order view</figcaption>
-
-</figure>
+<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the legacy terminal with the unified order view" />
 
 </div>
+
+<figcaption>Before and after: drag the handle to compare the legacy terminal with the unified order view.</figcaption>
+
+</figure>
 
 ### Planning Redesign
 
