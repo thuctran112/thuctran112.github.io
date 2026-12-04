@@ -379,7 +379,7 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
   .prose .compare {
     --pos: 50%;
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 8px;
     touch-action: pan-y;
@@ -394,7 +394,8 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
   }
 
   .prose .compare p + p img {
