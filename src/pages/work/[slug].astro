@@ -276,14 +276,6 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     scroll-margin-top: 2rem;
   }
 
-  /* Numbered only when the phase has more than one section (set by the script below). */
-  .prose h2[data-num]::before {
-    content: attr(data-num);
-    margin-right: 0.6em;
-    font-weight: 500;
-    color: inherit;
-  }
-
   /* Phase label, e.g. Discovery, with a short accent bar under it. Written in capitals in
      the content, so it is lowercased here and only the first letter is capitalized. */
   .prose p:has(+ h2):not(:has(img)) {
@@ -519,27 +511,4 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     updateActiveSection();
   }
 
-  // Number the sections of a phase only when that phase has more than one section.
-  const prose = document.querySelector(".prose");
-  if (prose) {
-    let group: HTMLElement[] = [];
-    const finishGroup = () => {
-      if (group.length > 1) {
-        group.forEach((heading, index) => {
-          heading.dataset.num = String(index + 1);
-        });
-      }
-      group = [];
-    };
-    prose
-      .querySelectorAll<HTMLElement>("p:has(+ h2):not(:has(img)), h2")
-      .forEach((element) => {
-        if (element.tagName === "H2") {
-          group.push(element);
-        } else {
-          finishGroup();
-        }
-      });
-    finishGroup();
-  }
 </script>
