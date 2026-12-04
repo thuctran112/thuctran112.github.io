@@ -365,17 +365,19 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     margin-bottom: 0;
   }
 
-  /* Every screenshot sits in the same light frame so the set reads as one system.
-     Captions sit below the frame. */
+  /* Screenshots sit directly on the page with their captions below. */
   .prose figure > p:has(> img) {
     position: relative;
-    padding: 12px;
-    background: var(--surface);
-    border-radius: 8px;
   }
 
   .prose figure img {
     border: none;
+  }
+
+  /* Before and After share one image height, so their captions line up. */
+  .prose .pair img {
+    height: 240px;
+    object-fit: contain;
   }
 
   /* Numbered callouts placed over a screenshot. */
