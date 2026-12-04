@@ -59,11 +59,9 @@ Working under a fixed deadline with one designer for most of the project, I part
 <div class="decisions">
 
 
-| | |
-|---|---|
-| **01. Scoping** | Identified a revenue-risk finding (proof-of-delivery uploads) outside the project scope and flagged it separately to keep the team focused. |
-| **02. Buy vs. build** | Used Vue Material as the foundation, then built custom components (drag-and-drop planning, live map) to hit the deadline. |
-| **03. Timeline as a tool** | Extended the status timeline to let users mark status, message, and receive alerts, closing the communication gap. |
+- **Scoping:** Identified a revenue-risk finding (proof-of-delivery uploads) outside the project scope and flagged it separately to keep the team focused.
+- **Buy vs. build:** Used Vue Material as the foundation, then built custom components (drag-and-drop planning, live map) to hit the deadline.
+- **Timeline as a tool:** Extended the status timeline to let users mark status, message, and receive alerts, closing the communication gap.
 
 </div>
 
