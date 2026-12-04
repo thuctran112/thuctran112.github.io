@@ -106,7 +106,7 @@ SOLUTION
 
 ![Legacy order screen](../../assets/case-studies/swift/before-after/Order%20Details-before.png)
 
-<figcaption>Before: the legacy order screen, a green-on-black terminal interface.</figcaption>
+<figcaption>Before: legacy terminal</figcaption>
 
 </figure>
 
@@ -114,7 +114,7 @@ SOLUTION
 
 ![Modern order screen](../../assets/case-studies/swift/before-after/Order%20Details-after.jpg)
 
-<figcaption>After: the modern order screen, with map, forms, and data in one view.</figcaption>
+<figcaption>After: unified order view</figcaption>
 
 </figure>
 
@@ -124,9 +124,14 @@ SOLUTION
 
 <figure>
 
-![Planning redesign screen 1](../../assets/case-studies/swift/the-solution/planning-1.png)
+![Planning redesign screen 1](../../assets/case-studies/swift/the-solution/planning-1.png)<span class="marker m1">1</span><span class="marker m2">2</span>
 
-<figcaption>Preplan dashboard: loads and drivers on a 12-hour timeline, with a live map beside them.</figcaption>
+<figcaption>
+<ol>
+<li>Timeline shows load status at a glance</li>
+<li>Live map shows facilities and drivers beside the schedule</li>
+</ol>
+</figcaption>
 
 </figure>
 
