@@ -30,7 +30,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 <figure>
 
-![The approach](../../assets/case-studies/swift/the-approach%20/The%20approach.jpg)
+![The approach](../../assets/case-studies/swift/transparent/approach.png)
 
 <figcaption>Swift intermodal yard visit, and the journey mapping sessions that followed.</figcaption>
 
@@ -123,9 +123,9 @@ SOLUTION
 ![Planning redesign screen 1](../../assets/case-studies/swift/the-solution/planning-1.png)<span class="marker m1">1</span><span class="marker m2">2</span>
 
 <figcaption>
-<ol>
-<li>Timeline shows load status at a glance</li>
-<li>Live map shows facilities and drivers beside the schedule</li>
+<ol class="callouts">
+<li class="step-1"><span class="badge">1</span><span>Timeline shows load status at a glance</span></li>
+<li class="step-2"><span class="badge">2</span><span>Live map shows facilities and drivers beside the schedule</span></li>
 </ol>
 </figcaption>
 

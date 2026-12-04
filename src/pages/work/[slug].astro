@@ -459,6 +459,7 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     color: #fff;
     font-size: 13px;
     font-weight: 600;
+    transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
   }
 
   .prose .marker.m1 {
@@ -479,13 +480,41 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     color: var(--muted);
   }
 
-  .prose figcaption ol {
+  /* Numbered callouts in a caption use the same circles as the markers on the image. */
+  .prose figcaption ol.callouts {
     margin: 0;
-    padding-left: 1.25em;
-    list-style: decimal;
+    padding: 0;
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-1);
+  }
+
+  .prose figcaption .callouts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .prose figcaption .badge {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent, var(--fg));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Hovering a caption item highlights its marker on the image. */
+  .prose figure:has(.step-1:hover) .marker.m1,
+  .prose figure:has(.step-2:hover) .marker.m2 {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.08);
   }
 
   /* Side-by-side comparisons, stacked on small screens. */
