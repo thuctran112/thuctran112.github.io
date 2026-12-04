@@ -403,11 +403,21 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     left: 72%;
   }
 
+  /* All captions share one size and color. Lists inside a caption match it. */
   .prose figcaption {
     margin-top: var(--space-1);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--muted);
+  }
+
+  .prose figcaption ol {
+    margin: 0;
+    padding-left: 1.25em;
+    list-style: decimal;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
   /* Side-by-side comparisons, stacked on small screens. */
