@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import CaseStudyCard from "../components/CaseStudyCard.astro";
 import { getCollection } from "astro:content";
 
 const caseStudies = (await getCollection("caseStudies")).sort(
@@ -10,23 +9,34 @@ const caseStudies = (await getCollection("caseStudies")).sort(
 
 <Layout title="Melody Tran — Product Designer">
   <main>
-    <section class="grid" aria-label="Case studies">
-      {
-        caseStudies.map((study) => (
-          <CaseStudyCard
-            slug={study.id}
-            title={study.data.title}
-            summary={study.data.summary}
-            timeframe={study.data.timeframe}
-            platform={study.data.platform}
-            company={study.data.company}
-            logo={study.data.logo}
-            accent={study.data.accent}
-            cover={study.data.cover}
-            metadata={study.data.metadata}
-          />
-        ))
-      }
+    <section class="hero" aria-label="Introduction">
+      <p class="eyebrow">Product designer</p>
+      <h2 class="headline">I make complicated things feel obvious.</h2>
+      <p class="intro">Designing complex systems and intuitive digital experiences.</p>
+    </section>
+
+    <section class="selected" aria-labelledby="selected-work">
+      <h2 id="selected-work" class="section-title">Selected work</h2>
+      <div class="works">
+        {
+          caseStudies.map((study, index) => (
+            <a
+              class:list={["work", index === 0 && "work-featured"]}
+              href={`/work/${study.id}/`}
+            >
+              <div class="work-image">
+                <img src={`/covers/${study.data.cover}`} alt="" />
+              </div>
+              <h3 class="work-title">
+                <span class="work-company">{study.data.company}</span>
+                <span class="work-sep">·</span>
+                <span>{study.data.title}</span>
+              </h3>
+              <p class="work-meta">{study.data.metadata}</p>
+            </a>
+          ))
+        }
+      </div>
     </section>
   </main>
 </Layout>
@@ -35,20 +45,130 @@ const caseStudies = (await getCollection("caseStudies")).sort(
   main {
     max-width: 100%;
     margin: 0 auto;
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-4) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
   }
 
-  .grid {
+  .eyebrow {
+    margin: 0 0 var(--space-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+
+  .headline {
+    margin: 0;
+    max-width: 22ch;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .intro {
+    margin: var(--space-2) 0 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+
+  .section-title {
+    margin: 0 0 var(--space-3);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .works {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+  }
+
+  .work {
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .work-featured {
+    grid-column: 1 / -1;
+  }
+
+  .work-image {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .work-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.6;
+    object-fit: cover;
+    transition: transform var(--duration-med) var(--ease);
+  }
+
+  .work-featured .work-image img {
+    aspect-ratio: 2.1;
+  }
+
+  .work:hover .work-image img,
+  .work:focus-visible .work-image img {
+    transform: scale(1.02);
+  }
+
+  .work:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 4px;
+  }
+
+  .work-title {
+    margin: var(--space-2) 0 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .work-company {
+    color: var(--fg);
+  }
+
+  .work-sep {
+    margin: 0 0.25em;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .work-meta {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--muted);
   }
 
   @media (max-width: 700px) {
-    .grid {
+    .works {
       grid-template-columns: 1fr;
     }
   }
-</style>
 
-</script>
+  /* Match the header's edge padding on small screens so content lines up with the name. */
+  @media (max-width: 600px) {
+    main {
+      padding: var(--space-3) var(--space-2) var(--space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work:hover .work-image img,
+    .work:focus-visible .work-image img {
+      transform: none;
+    }
+  }
+</style>
