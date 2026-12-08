@@ -393,6 +393,13 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     margin-top: var(--space-4);
   }
 
+  /* The global image shadow is drawn around the full rectangle, which shows as a white
+     edge behind these transparent rounded corners, so it is removed here. */
+  .prose .photo-pair img,
+  .prose .photo-stack img {
+    box-shadow: none;
+  }
+
   @media (max-width: 600px) {
     .prose .photo-pair {
       grid-template-columns: 1fr;
