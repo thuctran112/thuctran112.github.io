@@ -32,7 +32,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 <figure>
 
-![Swift intermodal yard building](../../assets/case-studies/swift/approach/yard-building.jpg)
+![Swift intermodal yard building](../../assets/case-studies/swift/approach/yard-building.webp)
 
 <figcaption>Swift intermodal yard visit.</figcaption>
 
@@ -40,7 +40,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 <figure>
 
-![Trailers staged across the yard](../../assets/case-studies/swift/approach/yard-trailers.jpg)
+![Trailers staged across the yard](../../assets/case-studies/swift/approach/yard-trailers.webp)
 
 <figcaption>Trailers staged across the yard.</figcaption>
 
@@ -52,7 +52,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 <figure>
 
-![Journey mapping session board](../../assets/case-studies/swift/approach/journey-board.jpg)
+![Journey mapping session board](../../assets/case-studies/swift/approach/journey-board.webp)
 
 <figcaption>Journey mapping session on the load lifecycle, from customer request to delivery.</figcaption>
 
@@ -60,7 +60,7 @@ Working under a fixed deadline with one designer for most of the project, I part
 
 <figure>
 
-![Dispatch and driver workflow mapping board](../../assets/case-studies/swift/approach/dispatch-board.jpg)
+![Dispatch and driver workflow mapping board](../../assets/case-studies/swift/approach/dispatch-board.webp)
 
 <figcaption>Dispatch and driver workflow mapping, with pain points marked for each step.</figcaption>
 
