@@ -28,13 +28,45 @@ DISCOVERY
 
 Working under a fixed deadline with one designer for most of the project, I partnered with the UX researcher who led it to interview 21 users across five departments, synthesized through affinity mapping into a journey map. We also visited a Swift operations site to observe workflows directly. As the deadline approached, I shifted to building a shared design system so the team could move from validated workflows straight into production-ready mockups.
 
+<div class="photo-pair">
+
 <figure>
 
-![The approach](../../assets/case-studies/swift/transparent/approach.png)
+![Swift intermodal yard building](../../assets/case-studies/swift/approach/yard-building.jpg)
 
-<figcaption>Swift intermodal yard visit, and the journey mapping sessions that followed.</figcaption>
+<figcaption>Swift intermodal yard visit.</figcaption>
 
 </figure>
+
+<figure>
+
+![Trailers staged across the yard](../../assets/case-studies/swift/approach/yard-trailers.jpg)
+
+<figcaption>Trailers staged across the yard.</figcaption>
+
+</figure>
+
+</div>
+
+<div class="photo-stack">
+
+<figure>
+
+![Journey mapping session board](../../assets/case-studies/swift/approach/journey-board.jpg)
+
+<figcaption>Journey mapping session on the load lifecycle, from customer request to delivery.</figcaption>
+
+</figure>
+
+<figure>
+
+![Dispatch and driver workflow mapping board](../../assets/case-studies/swift/approach/dispatch-board.jpg)
+
+<figcaption>Dispatch and driver workflow mapping, with pain points marked for each step.</figcaption>
+
+</figure>
+
+</div>
 
 <figure>
 

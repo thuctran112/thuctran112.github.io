@@ -374,6 +374,31 @@ const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLowerCas
     border: none;
   }
 
+  /* Approach photos: field shots side by side, then the whiteboards stacked full width so the notes stay readable. */
+  .prose .photo-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .prose .photo-pair figure {
+    margin: 0;
+  }
+
+  .prose .photo-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  @media (max-width: 600px) {
+    .prose .photo-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+
   /* Before and after slider: the after screen is revealed to the right of the handle.
      Both screens share one box, so there are no separate edges to line up. */
   .prose .compare {
