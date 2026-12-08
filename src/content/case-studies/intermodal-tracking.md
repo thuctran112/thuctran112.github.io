@@ -9,7 +9,7 @@ cover: swift-cover.jpg
 timeframe: "2022 to 2023"
 role: Product designer
 team: Software Engineer, Project Manager, UX Researcher, UI Designer
-metadata: Research-driven redesign • Complex logistics interface
+metadata: Simplifying intermodal planning and daily operations
 projectType: Enterprise workflow redesign
 platform: Web
 users: Customer service and operations staff

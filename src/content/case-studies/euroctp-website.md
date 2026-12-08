@@ -9,7 +9,7 @@ cover: euroctp-cover.jpg
 timeframe: "2024"
 role: UX designer
 collaboration: Project Manager, Engineering Team, UX Researcher
-metadata: Stakeholder-aligned • Enterprise platform redesign
+metadata: Organizing complex market data for distinct financial audiences
 projectType: Institutional website / information architecture
 platform: Web
 users: Retail and institutional investors, corporate stakeholders, and regulators

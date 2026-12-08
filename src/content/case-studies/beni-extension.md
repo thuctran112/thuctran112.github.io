@@ -9,7 +9,7 @@ cover: beni-cover.jpg
 timeframe: "Nov 2021 to Feb 2022"
 role: UX & visual designer, part of a 3-designer team (with 3 developers)
 team: 3 Designers, 3 Developers, 2 Founder Stakeholders
-metadata: Led filter and item card redesign • 16 user interviews
+metadata: Reducing friction in secondhand shopping discovery
 projectType: Chrome browser extension, consumer product
 platform: Browser extension
 users: Online shoppers looking for secondhand alternatives while browsing retail sites
