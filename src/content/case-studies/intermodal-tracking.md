@@ -10,6 +10,7 @@ timeframe: "2022 to 2023"
 role: Product designer
 team: Software Engineer, Project Manager, UX Researcher, UI Designer
 metadata: Simplifying intermodal planning and daily operations
+tags: Enterprise · Logistics
 projectType: Enterprise workflow redesign
 platform: Web
 users: Customer service and operations staff

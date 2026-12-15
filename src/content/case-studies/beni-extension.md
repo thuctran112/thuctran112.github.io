@@ -10,6 +10,7 @@ timeframe: "Nov 2021 to Feb 2022"
 role: UX & visual designer, part of a 3-designer team (with 3 developers)
 team: 3 Designers, 3 Developers, 2 Founder Stakeholders
 metadata: Reducing friction in secondhand shopping discovery
+tags: Browser extension · Consumer
 projectType: Chrome browser extension, consumer product
 platform: Browser extension
 users: Online shoppers looking for secondhand alternatives while browsing retail sites

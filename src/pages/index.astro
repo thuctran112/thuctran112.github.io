@@ -32,12 +32,16 @@ const caseStudies = (await getCollection("caseStudies")).sort(
               <div class="work-image">
                 <img src={`/covers/${study.data.cover}`} alt="" />
               </div>
-              <h3 class="work-title">
+              <div class="work-head">
                 <span class="work-company">{study.data.company}</span>
-                <span class="work-sep">·</span>
-                <span>{study.data.title}</span>
-              </h3>
-              <p class="work-meta">{study.data.metadata}</p>
+                {study.data.tags && <span class="work-tags">{study.data.tags}</span>}
+              </div>
+              <h3 class="work-title">{study.data.title}</h3>
+              <p class="work-desc">{study.data.metadata}</p>
+              <span class="work-cta">
+                View case study
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
             </a>
           ))
         }
@@ -152,18 +156,31 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     grid-column: 1 / -1;
   }
 
+  /* Each card is framed; the cover sits in a tinted panel with even padding. */
+  .work {
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    transition: border-color var(--duration-med) var(--ease);
+  }
+
+  .work:hover {
+    border-color: var(--border-strong);
+  }
+
   .work-image {
     overflow: hidden;
-    border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--surface);
+    padding: var(--space-3);
   }
 
   .work-image img {
     display: block;
     width: 100%;
     aspect-ratio: 1.6;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform var(--duration-med) var(--ease);
   }
 
@@ -181,28 +198,59 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     outline-offset: 4px;
   }
 
-  .work-title {
-    margin: var(--space-2) 0 0;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.4;
+  /* Card hierarchy: company and tags, then title, description, and a call to action. */
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+    margin-top: var(--space-2);
   }
 
   .work-company {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .work-tags {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .work-title {
+    margin: var(--space-1) 0 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .work-desc {
+    margin: var(--space-1) 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
     color: var(--fg);
   }
 
-  .work-sep {
-    margin: 0 0.25em;
-    color: var(--muted);
-    font-weight: 400;
+  .work-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    align-self: flex-start;
+    margin-top: var(--space-2);
+    font-size: 1rem;
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
   }
 
-  .work-meta {
-    margin: 0.25rem 0 0;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--muted);
+  .work-cta svg {
+    flex-shrink: 0;
   }
 
   /* Tablet: the headline and intro take the full width; cards stay in pairs. */
