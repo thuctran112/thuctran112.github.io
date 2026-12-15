@@ -22,7 +22,8 @@ const showTagline = path !== "/";
   .site-header {
     max-width: var(--page-max);
     margin: 0 auto;
-    padding: var(--space-3) var(--page-inline);
+    height: 80px;
+    padding: 0 var(--page-inline);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -87,14 +88,13 @@ const showTagline = path !== "/";
   }
 
   @media (max-width: 600px) {
+    /* Name and nav stay on one row so the header keeps its 80px height on phones. */
     .site-header {
-      padding: var(--space-2) var(--page-inline);
-      flex-direction: column;
-      align-items: flex-start;
+      gap: var(--space-2);
     }
 
     .header-nav {
-      width: 100%;
+      gap: var(--space-2);
     }
   }
 </style>
