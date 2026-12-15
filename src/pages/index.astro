@@ -21,7 +21,6 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     <section class="selected" aria-labelledby="selected-work">
       <div class="selected-head">
         <h2 id="selected-work" class="section-title">Selected work</h2>
-        <p class="selected-range">2022 to 2026</p>
       </div>
       <div class="works">
         {
@@ -123,11 +122,6 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     font-weight: 700;
   }
 
-  .selected-range {
-    margin: 0;
-    font-size: 0.9375rem;
-    color: var(--muted);
-  }
 
   .works {
     display: grid;
