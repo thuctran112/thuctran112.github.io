@@ -141,7 +141,7 @@ const caseStudies = (await getCollection("caseStudies")).sort(
   .works {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-4) var(--space-3);
+    gap: var(--space-5) 2rem;
   }
 
   .work {
@@ -158,23 +158,18 @@ const caseStudies = (await getCollection("caseStudies")).sort(
 
   /* Cards have no outer frame, so text and panels align to the grid edge. */
 
+  /* Full-bleed artwork: no panel, border, or shadow. Height follows the artwork's own
+     proportions, so nothing is stretched or cropped. */
   .work-image {
     overflow: hidden;
-    border-radius: 8px;
-    background: var(--surface);
-    padding: var(--space-3);
+    border-radius: 6px;
   }
 
   .work-image img {
     display: block;
     width: 100%;
-    aspect-ratio: 1.6;
-    object-fit: contain;
+    height: auto;
     transition: transform var(--duration-med) var(--ease);
-  }
-
-  .work-featured .work-image img {
-    aspect-ratio: 2.1;
   }
 
   .work:hover .work-image img,
@@ -198,15 +193,16 @@ const caseStudies = (await getCollection("caseStudies")).sort(
   }
 
   .work-company {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
   .work-tags {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
+    font-weight: 400;
     color: var(--muted);
   }
 
