@@ -63,6 +63,10 @@ ul {
   --space-6: 6rem;
   --space-7: 9rem;
 
+  /* Shared page frame: the header and every homepage section use these, so edges line up. */
+  --page-max: 1440px;
+  --page-inline: clamp(20px, 5vw, 80px);
+
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 0.2s;
   --duration-med: 0.4s;

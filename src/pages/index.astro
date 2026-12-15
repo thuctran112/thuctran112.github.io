@@ -43,15 +43,23 @@ const caseStudies = (await getCollection("caseStudies")).sort(
 
 <style>
   main {
-    max-width: 100%;
+    max-width: var(--page-max);
     margin: 0 auto;
-    padding: var(--space-3) var(--space-4) var(--space-6);
+    padding: var(--space-3) var(--page-inline) var(--space-6);
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
   }
 
+  /* 12-column grid: the headline takes nine columns and the intro sits beneath it, leaving the right edge open. */
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-3);
+  }
+
   .eyebrow {
+    grid-column: 1 / -1;
     margin: 0 0 var(--space-2);
     font-size: 0.875rem;
     font-weight: 500;
@@ -61,15 +69,16 @@ const caseStudies = (await getCollection("caseStudies")).sort(
   }
 
   .headline {
+    grid-column: 1 / span 9;
     margin: 0;
-    max-width: 22ch;
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.02em;
   }
 
   .intro {
+    grid-column: 1 / span 6;
     margin: var(--space-2) 0 0;
     font-size: 1.125rem;
     line-height: 1.5;
@@ -84,11 +93,12 @@ const caseStudies = (await getCollection("caseStudies")).sort(
 
   .works {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--space-4) var(--space-3);
   }
 
   .work {
+    grid-column: span 6;
     display: flex;
     flex-direction: column;
     color: inherit;
@@ -152,16 +162,18 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     color: var(--muted);
   }
 
-  @media (max-width: 700px) {
-    .works {
-      grid-template-columns: 1fr;
+  /* Tablet: the headline and intro take the full width; cards stay in pairs. */
+  @media (max-width: 900px) {
+    .headline,
+    .intro {
+      grid-column: 1 / -1;
     }
   }
 
-  /* Match the header's edge padding on small screens so content lines up with the name. */
-  @media (max-width: 600px) {
-    main {
-      padding: var(--space-3) var(--space-2) var(--space-6);
+  /* Mobile: every card and the hero text take the full column. */
+  @media (max-width: 700px) {
+    .work {
+      grid-column: 1 / -1;
     }
   }
 
