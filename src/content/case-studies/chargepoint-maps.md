@@ -11,6 +11,7 @@ role: Designer
 team: Researcher, UI Designer, Designer, Product Owner
 metadata: Helping EV drivers find the right charger
 tags: Mobile · EV charging
+cardTitle: Reimagining EV charger discovery
 projectType: Consumer mobility app, map and discovery feature
 platform: Mobile app
 users: EV drivers looking for available charging stations and nearby amenities

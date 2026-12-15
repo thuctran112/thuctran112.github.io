@@ -11,6 +11,7 @@ role: UX designer
 collaboration: Design Lead, Engineering Team, Designer
 metadata: Building accessibility into an enterprise color system
 tags: Design systems · Accessibility
+cardTitle: Building an accessible color system
 projectType: Internal product color palette / accessibility initiative
 platform: Web (internal tools)
 users: Internal design and engineering teams across 3 Mastercard products

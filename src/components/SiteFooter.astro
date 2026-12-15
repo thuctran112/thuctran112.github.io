@@ -19,10 +19,11 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  /* 112px before the footer, measured from the last project row. */
   .site-footer {
     max-width: var(--page-max);
     margin: 0 auto;
-    padding: var(--space-5) var(--page-inline);
+    padding: 7rem var(--page-inline) var(--space-5);
   }
 
   .footer-card {
@@ -92,7 +93,7 @@ const year = new Date().getFullYear();
 
   @media (max-width: 600px) {
     .site-footer {
-      padding: var(--space-4) var(--page-inline);
+      padding: var(--space-6) var(--page-inline) var(--space-4);
     }
 
   }

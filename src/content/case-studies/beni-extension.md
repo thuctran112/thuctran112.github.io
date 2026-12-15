@@ -11,6 +11,7 @@ role: UX & visual designer, part of a 3-designer team (with 3 developers)
 team: 3 Designers, 3 Developers, 2 Founder Stakeholders
 metadata: Reducing friction in secondhand shopping discovery
 tags: Browser extension · Consumer
+cardTitle: Simplifying secondhand shopping
 projectType: Chrome browser extension, consumer product
 platform: Browser extension
 users: Online shoppers looking for secondhand alternatives while browsing retail sites

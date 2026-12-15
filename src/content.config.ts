@@ -13,6 +13,7 @@ const caseStudies = defineCollection({
     collaboration: z.string().optional(),
     metadata: z.string().optional(),
     tags: z.string().optional(),
+    cardTitle: z.string().optional(),
     projectType: z.string(),
     platform: z.string(),
     users: z.string(),

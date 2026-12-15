@@ -11,6 +11,7 @@ role: UX designer
 collaboration: Project Manager, Engineering Team, UX Researcher
 metadata: Organizing complex market data for distinct financial audiences
 tags: Institutional · Financial data
+cardTitle: Simplifying access to capital markets data
 projectType: Institutional website / information architecture
 platform: Web
 users: Retail and institutional investors, corporate stakeholders, and regulators

@@ -11,6 +11,7 @@ role: Product designer
 team: Software Engineer, Project Manager, UX Researcher, UI Designer
 metadata: Simplifying intermodal planning and daily operations
 tags: Enterprise · Logistics
+cardTitle: Modernizing intermodal logistics
 projectType: Enterprise workflow redesign
 platform: Web
 users: Customer service and operations staff

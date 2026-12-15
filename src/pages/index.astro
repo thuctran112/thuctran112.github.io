@@ -13,7 +13,7 @@ const caseStudies = (await getCollection("caseStudies")).sort(
       <p class="eyebrow">Product designer</p>
       <h2 class="headline">I make complicated things feel obvious.</h2>
       <div class="intro">
-        <p>I design intuitive experiences for complex systems, bringing clarity to how people work and interact with technology.</p>
+        <p>I design enterprise products, scalable design systems, and thoughtful digital experiences that simplify how people work.</p>
         <p class="location">Based in Southern California</p>
       </div>
     </section>
@@ -36,11 +36,11 @@ const caseStudies = (await getCollection("caseStudies")).sort(
                 <span class="work-company">{study.data.company}</span>
                 {study.data.tags && <span class="work-tags">{study.data.tags}</span>}
               </div>
-              <h3 class="work-title">{study.data.title}</h3>
+              <h3 class="work-title">{study.data.cardTitle ?? study.data.title}</h3>
               <p class="work-desc">{study.data.metadata}</p>
               <span class="work-cta">
                 View case study
-                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg aria-hidden="true" width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h11M8 2.5L12 6l-4 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
             </a>
           ))
@@ -141,15 +141,24 @@ const caseStudies = (await getCollection("caseStudies")).sort(
   .works {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--space-5) 2rem;
+    column-gap: 2rem;
+    row-gap: 0;
   }
 
+  /* Each card spans five rows (image, meta, title, description, link) through subgrid,
+     so cards in the same row share row lines even when their text wraps differently. */
   .work {
     grid-column: span 6;
-    display: flex;
-    flex-direction: column;
+    grid-row: span 5;
+    display: grid;
+    grid-template-rows: subgrid;
     color: inherit;
     text-decoration: none;
+  }
+
+  /* 64px between project rows, applied to every card after the featured one. */
+  .work:not(.work-featured) {
+    margin-top: 4rem;
   }
 
   .work-featured {
@@ -172,6 +181,12 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     transition: transform var(--duration-med) var(--ease);
   }
 
+  /* Non-featured covers share a 16:10 frame. The Swift cover keeps its own proportions. */
+  .work:not(.work-featured) .work-image img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
   .work:hover .work-image img,
   .work:focus-visible .work-image img {
     transform: scale(1.02);
@@ -189,7 +204,7 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     justify-content: space-between;
     align-items: baseline;
     gap: var(--space-1) var(--space-2);
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
   }
 
   .work-company {
@@ -226,7 +241,7 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     align-items: center;
     gap: 0.4em;
     align-self: flex-start;
-    margin-top: var(--space-2);
+    margin-top: 1.25rem;
     font-size: 1rem;
     color: var(--fg);
     text-decoration: underline;
