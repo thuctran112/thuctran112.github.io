@@ -15,7 +15,7 @@ const showTagline = path !== "/";
     <a href="/" aria-current={isActive("/") ? "page" : undefined}>Work</a>
     <a href="/about/" aria-current={isActive("/about") ? "page" : undefined}>About</a>
     <a href="/contact/" aria-current={isActive("/contact") ? "page" : undefined}>Contact</a>
-    <a href="/melody-tran-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <a href="/melody-tran-resume.pdf" target="_blank" rel="noopener">Résumé<svg class="ext-arrow" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9L9 3M4 3h5v5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </nav>
 </header>
 
@@ -65,6 +65,12 @@ const showTagline = path !== "/";
 
   .header-nav a:hover {
     color: var(--fg);
+  }
+
+  .ext-arrow {
+    display: inline-block;
+    margin-left: 0.3em;
+    vertical-align: 0;
   }
 
   .header-nav a:focus-visible {
