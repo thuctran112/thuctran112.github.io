@@ -29,22 +29,33 @@ protected: true
 
 <div class="section-intro">I worked within a cross-functional team of designers, a UX researcher, product and project stakeholders, and engineers.</div>
 
+<div class="areas">
+
+<div class="area">
+
 ### Research and information architecture
 
-- I took part in the information inventory and information architecture exercises.
-- I collaborated with the UX researcher to understand operational workflows.
-- I confirmed the shipment journey and business requirements with the product owner.
+I took part in the information inventory and information architecture exercises, collaborated with the UX researcher to understand operational workflows, and confirmed the shipment journey and business requirements with the product owner.
+
+</div>
+
+<div class="area">
 
 ### Interaction and workflow design
 
-- I took primary responsibility for sketching and developing the Order Details design concepts.
-- I designed the interactive shipment timeline.
-- I designed the planning dashboard workflow end-to-end.
+I took primary responsibility for sketching and developing the Order Details design concepts, designed the interactive shipment timeline, and designed the planning dashboard workflow end-to-end.
+
+</div>
+
+<div class="area">
 
 ### Design system
 
-- I established a shared design system, using Vue Material as a foundation.
-- I helped maintain design consistency as the team expanded.
+I established a shared design system, using Vue Material as a foundation, and helped maintain design consistency as the team expanded.
+
+</div>
+
+</div>
 
 ## The proposed product
 
@@ -60,7 +71,9 @@ The proposed Order Details screen gives employees one workspace for a shipment:
 
 ## One shipment, many possible journeys
 
-Intermodal transportation combines multiple modes of transportation, typically trucks and trains, to move a shipment from its origin to its destination. Throughout the journey, customer service, planners, operations teams and driver managers coordinate appointments, resources, shipment progress and operational exceptions.
+Intermodal transportation combines multiple modes of transportation, typically trucks and trains, to move a shipment from its origin to its destination.
+
+<div class="primer-visual">
 
 <div class="routes">
 
@@ -70,7 +83,7 @@ Intermodal transportation combines multiple modes of transportation, typically t
 
 <p class="route-note">One rail movement.</p>
 
-<ol class="route-steps">
+<ol class="route-steps" style="--n:5">
 <li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19Z M-16 19V-2H16V19 M-16 5H16 M-16 12H16"/><path d="M-30 19H30"/></svg><span class="step-label">Origin</span><span class="step-sub">Shipper</span></li>
 <li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg><span class="step-label">Truck pickup</span><span class="step-sub">First-mile transport</span></li>
 <li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-26" y="-25" width="52" height="43" rx="8"/><path d="M-17-17H17V-2H-17Z M-21 18L-29 28 M21 18L29 28 M-24 24H24"/><circle cx="-13" cy="9" r="2.5" fill="currentColor"/><circle cx="13" cy="9" r="2.5" fill="currentColor"/></svg><span class="step-label">Rail transport</span><span class="step-sub">Long-distance journey</span></li>
@@ -86,7 +99,7 @@ Intermodal transportation combines multiple modes of transportation, typically t
 
 <p class="route-note">Two rail movements, a terminal transfer, and a temporary hold.</p>
 
-<ol class="route-steps">
+<ol class="route-steps" style="--n:8">
 <li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19Z M-16 19V-2H16V19 M-16 5H16 M-16 12H16"/><path d="M-30 19H30"/></svg><span class="step-label">Origin</span><span class="step-sub">Shipper</span></li>
 <li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg><span class="step-label">Truck pickup</span><span class="step-sub">First-mile transport</span></li>
 <li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-26" y="-25" width="52" height="43" rx="8"/><path d="M-17-17H17V-2H-17Z M-21 18L-29 28 M21 18L29 28 M-24 24H24"/><circle cx="-13" cy="9" r="2.5" fill="currentColor"/><circle cx="13" cy="9" r="2.5" fill="currentColor"/></svg><span class="step-label">Rail leg A</span><span class="step-sub">First rail movement</span></li>
@@ -101,17 +114,31 @@ Intermodal transportation combines multiple modes of transportation, typically t
 
 </div>
 
-Every additional stage can introduce new locations, events, tasks and responsibilities.
+</div>
+
+Throughout the journey, customer service, planners, operations teams and driver managers coordinate appointments, resources, shipment progress and operational exceptions. Every additional stage can introduce new locations, events, tasks and responsibilities.
 
 <p class="disclaimer">Illustrative scenarios only. Intermediate stops and transportation sequences vary by shipment.</p>
 
+<div class="split pattern-d">
+
+<div class="split-left">
+
 ## Beyond replacing a legacy system
+
+</div>
+
+<div class="split-right">
 
 Knight-Swift initiated a modernization effort to replace its aging AS/400 intermodal transportation system. The goals were operational efficiency, revenue growth, and a better daily working experience for employees.
 
 The work extended beyond the software. Employees used AS/400, Excel spreadsheets, personal notes, external railway websites, and calls with other departments to get through their days. Stakeholders did not yet have a complete picture of the scope. The product owner identified the Order Details screen as the starting point, because employees used it frequently throughout their workflows. The first milestone was to redesign the Order Details experience and the planning journey for executive review and approval.
 
 **Project status:** paused before launch, because of company-wide cuts.
+
+</div>
+
+</div>
 
 <p class="phase-label">RESEARCH AND FINDINGS</p>
 
@@ -128,11 +155,11 @@ The research, led by the UX researcher with the design team, also included journ
 Customer service responsibilities extended across the whole shipment.
 
 <div class="stage-grid wide" role="list">
-<div class="stage" role="listitem"><span class="stage-num">01</span><h4>Receive request</h4><p><strong>Goal:</strong> respond promptly to customer needs.</p><p><strong>Pain point:</strong> waiting for operations to confirm capacity.</p></div>
-<div class="stage" role="listitem"><span class="stage-num">02</span><h4>Book the shipment</h4><p><strong>Goal:</strong> accept suitable shipments.</p><p><strong>Pain point:</strong> incomplete customer and capacity data.</p></div>
-<div class="stage" role="listitem"><span class="stage-num">03</span><h4>Schedule the shipment</h4><p><strong>Goal:</strong> coordinate dates and resources.</p><p><strong>Pain point:</strong> overbooking risk, and updates not shared.</p></div>
-<div class="stage" role="listitem"><span class="stage-num">04</span><h4>Track the shipment</h4><p><strong>Goal:</strong> monitor progress and exceptions.</p><p><strong>Pain point:</strong> checking several tools for status.</p></div>
-<div class="stage" role="listitem"><span class="stage-num">05</span><h4>Confirm delivery</h4><p><strong>Goal:</strong> verify completion and documentation.</p><p><strong>Pain point:</strong> missing proof of delivery.</p></div>
+<div class="stage" role="listitem"><span class="stage-num">01</span><h4>Receive request</h4><p class="goal"><span class="tag-label">User goal</span> respond promptly to customer needs.</p><p class="pain"><span class="tag-label">Pain point</span> waiting for operations to confirm capacity.</p></div>
+<div class="stage" role="listitem"><span class="stage-num">02</span><h4>Book the shipment</h4><p class="goal"><span class="tag-label">User goal</span> accept suitable shipments.</p><p class="pain"><span class="tag-label">Pain point</span> incomplete customer and capacity data.</p></div>
+<div class="stage" role="listitem"><span class="stage-num">03</span><h4>Schedule the shipment</h4><p class="goal"><span class="tag-label">User goal</span> coordinate dates and resources.</p><p class="pain"><span class="tag-label">Pain point</span> overbooking risk, and updates not shared.</p></div>
+<div class="stage" role="listitem"><span class="stage-num">04</span><h4>Track the shipment</h4><p class="goal"><span class="tag-label">User goal</span> monitor progress and exceptions.</p><p class="pain"><span class="tag-label">Pain point</span> checking several tools for status.</p></div>
+<div class="stage" role="listitem"><span class="stage-num">05</span><h4>Confirm delivery</h4><p class="goal"><span class="tag-label">User goal</span> verify completion and documentation.</p><p class="pain"><span class="tag-label">Pain point</span> missing proof of delivery.</p></div>
 </div>
 
 <p class="flow-note">A simplified summary of the customer service journey map. It is a retrospective summary, not the original map.</p>
@@ -163,19 +190,23 @@ Customer service responsibilities extended across the whole shipment.
 
 <div class="findings wide">
 <div>
-<h3>01. Fragmented information</h3>
+<span class="finding-num">01</span>
+<h3>Fragmented information</h3>
 <p>Employees gathered and verified shipment information across several systems, often switching tools and updating records by hand.</p>
 </div>
 <div>
-<h3>02. Limited decision-making visibility</h3>
+<span class="finding-num">02</span>
+<h3>Limited decision-making visibility</h3>
 <p>Employees lacked enough visibility into driver capacity, container availability, and operational resources when booking and scheduling.</p>
 </div>
 <div>
-<h3>03. Reactive communication</h3>
+<span class="finding-num">03</span>
+<h3>Reactive communication</h3>
 <p>Employees relied on follow-up emails and phone calls to learn about changes and exceptions.</p>
 </div>
 <div>
-<h3>04. Operational accountability and revenue risk</h3>
+<span class="finding-num">04</span>
+<h3>Operational accountability and revenue risk</h3>
 <p>Gaps in delivery verification and required documents could stop completed shipments from being closed and paid.</p>
 </div>
 </div>
@@ -186,7 +217,15 @@ Customer service responsibilities extended across the whole shipment.
 
 The team ran a feature prioritization workshop with the product owner, using an impact-versus-effort matrix. It was a collaborative activity.
 
+<div class="split pattern-b">
+
+<div class="split-left">
+
 Research surfaced a dependency that shaped the scope question. Missing proof of delivery was a revenue risk. Drivers signed and uploaded delivery documents through a separate driver-facing platform, while the Order Details screen showed only whether an attachment existed. Improving visibility inside the intermodal system would not necessarily resolve the upstream submission.
+
+</div>
+
+<div class="split-right">
 
 <div class="dependency" role="list" aria-label="Simplified dependency, not the actual integration architecture">
 <div class="dep-step" role="listitem"><span class="dep-label">1. Driver-facing platform</span><span>Drivers sign and upload delivery documents.</span></div>
@@ -197,6 +236,10 @@ Research surfaced a dependency that shaped the scope question. Missing proof of 
 </div>
 
 <p class="flow-note">A simplified conceptual dependency, not the actual integration architecture.</p>
+
+</div>
+
+</div>
 
 <p class="phase-label">ORDER DETAILS</p>
 
@@ -224,35 +267,22 @@ Understanding shipment progress meant separating the overall shipment status fro
 
 <p class="flow-note">A summary of the information inventory, grouped for this case study. It is not the original affinity map.</p>
 
-<div class="pair wide">
-
-<figure>
-
-![Early wireframe of the Order Details screen, with its information grouped into a timeline and map layout](../../assets/case-studies/swift/visuals-v2/15a-lofi-redacted.png)
-
-<figcaption>Early wireframe. Redacted historical design, supplied by the designer.</figcaption>
-
-</figure>
-
-<figure>
-
-![High-fidelity proposal of the Order Details screen, with appointment controls and shipment context](../../assets/case-studies/swift/visuals-v2/06-order-details-redacted.png)
-
-<figcaption>High-fidelity proposal. Redacted historical design, supplied by the designer.</figcaption>
-
-</figure>
-
-</div>
-
 ### Balancing information visibility with technical complexity
 
 Rail moves raised a question of information relevance: how many levels of grouping the screen should add, and what retrieving and flagging the events would cost. I developed design explorations that added a grouping level for rail events. The team preferred a flatter structure.
 
-<div class="split split-even rail-compare wide">
+<div class="split split-even rail-compare">
 
 <div class="split-left">
 
-#### Individual transportation stages (preferred)
+<p class="option-label option-preferred">Preferred</p>
+
+#### Individual transportation stages
+
+<div class="rail-visual flat" role="img" aria-label="Flat structure: rail leg 1 and rail leg 2 sit side by side as separate stages.">
+<span class="rail-stage">Rail leg 1</span>
+<span class="rail-stage">Rail leg 2</span>
+</div>
 
 Each rail leg is its own stage. People can open the leg they need without an extra grouping level.
 
@@ -260,15 +290,27 @@ Each rail leg is its own stage. People can open the leg they need without an ext
 
 <div class="split-right">
 
-#### Additional grouping level (not preferred)
+<p class="option-label">Not preferred</p>
 
-Rail legs sit under a combined rail journey. Retrieving, flagging, and displaying many routine events beneath it added complexity.
+#### Additional grouping level
+
+<div class="rail-visual nested" role="img" aria-label="Nested structure: rail leg 1 and rail leg 2 sit inside a combined rail journey group.">
+<div class="rail-group">
+<span class="rail-group-label">Combined rail journey</span>
+<div class="rail-legs">
+<span class="rail-stage">Rail leg 1</span>
+<span class="rail-stage">Rail leg 2</span>
+</div>
+</div>
+</div>
+
+Rail legs sit under a combined rail journey. Retrieving, flagging, and displaying many routine events beneath it was anticipated to add complexity.
 
 </div>
 
 </div>
 
-<p class="flow-note">A retrospective summary of the rail-event explorations, not the original artifacts.</p>
+<p class="flow-note">Illustrative comparison of the two structures. It is not the original exploration artifacts.</p>
 
 Employees generally had limited need to interact with individual routine events while a shipment was traveling by rail, so the flatter structure fit that need. This was a design-stage consideration. Engineering did not formally validate the performance concern, and the team made the final call.
 
@@ -276,9 +318,7 @@ Information density was the other pressure inside each stage. Employees needed t
 
 ### Designing around the shipment journey
 
-Fragmented navigation meant people moved between screens to follow one shipment, and the task they needed could sit far from the progress it depended on. I designed the interactive shipment timeline so stages, their events, and related tasks sit together. Vertical scrolling felt like a natural way to move through a multi-stage shipment. Appointment scheduling lives inside each stage, with three states: Schedule, Pending confirmation, and Confirmed.
-
-Employees were not always familiar with the ZIP codes, facilities, and locations in a shipment. The timeline sits beside a map of those locations, so people can interpret a location without leaving the screen or looking it up in a separate tool.
+Fragmented navigation meant people moved between screens to follow one shipment, and the task they needed could sit far from the progress it depended on. I designed the interactive shipment timeline so stages, their events, and related tasks sit together.
 
 <p class="phase-label">THE PROPOSED EXPERIENCE</p>
 
@@ -286,18 +326,45 @@ Employees were not always familiar with the ZIP codes, facilities, and locations
 
 <figure class="product-shot">
 
-![Order Details screen: order context at the top, the shipment's transportation stages with appointment scheduling, and the map area, which is withheld](../../assets/case-studies/swift/visuals-v2/06-order-details-redacted.png)
+![Order Details screen: order context at the top, the shipment's transportation stages with appointment scheduling, and the map beside the stages](../../assets/case-studies/swift/order-details/order-details-after.jpg)
 
-<figcaption>Redacted screenshot supplied by the designer. Identifying values are removed, and the map area is withheld.</figcaption>
+<figcaption>Original high-fidelity screenshot of the Order Details screen.</figcaption>
 
 </figure>
 
-- **Order context.** Identifiers, status, and billing grouped at the top.
-- **Journey sequence.** Transportation stages in order.
-- **Expandable stages.** Details appear when needed.
-- **In-context appointment tasks.** Scheduling fields inside each appointment.
-- **Workflow states.** Schedule, Pending confirmation, and Confirmed.
-- **Map placement.** Geographic context beside the stages.
+### Interaction details
+
+<figure class="detail-shot">
+
+![Scheduling in context: the expanded pickup appointment with its date and time windows and a three-state confirmation control](../../assets/case-studies/swift/order-details/detail-scheduling-in-context.png)
+
+<figcaption>Scheduling in context. Expanded pickup appointment, from the original screenshot.</figcaption>
+
+</figure>
+
+**Scheduling in context.** The appointment's date and time windows, load type, and pickup number sit inside the stage they belong to. Its confirmation control shows Schedule, Pending confirmation, or Confirmed, with an Appointment Last Updated field beside it.
+
+<figure class="detail-shot">
+
+![Managing information density: the vertical timeline with collapsed transportation stages and one expanded appointment](../../assets/case-studies/swift/order-details/detail-information-density.png)
+
+<figcaption>Managing information density. Vertical timeline, from the original screenshot.</figcaption>
+
+</figure>
+
+**Managing information density.** Transportation stages stay collapsed as single rows, so the full journey remains scannable. Opening a stage reveals its details, and the vertical layout keeps the sequence easy to follow.
+
+<figure class="detail-shot">
+
+![Geographic context: the map beside the stages](../../assets/case-studies/swift/order-details/detail-geographic-context.png)
+
+<figcaption>Geographic context. Map beside the stages, from the original screenshot.</figcaption>
+
+</figure>
+
+**Geographic context.** The map sits beside the stages, so people can see where a shipment's locations are without leaving the screen.
+
+
 
 The stages, the appointment fields, and the three states appear in this screen. How transitions between the states behave has not been independently verified. Default event visibility and filters for notes, rail events, and other event types are proposals, and this screen does not show them.
 

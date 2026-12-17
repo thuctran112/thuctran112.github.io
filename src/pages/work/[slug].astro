@@ -53,7 +53,7 @@ const titleFirst = titleWords[0];
 const titleRest = titleWords.slice(1).join(" ");
 ---
 
-<Layout title={`${entry.data.title} — Melody Tran`}>
+<Layout title={`${entry.data.title} — Melody Tran`} bodyClass="case-study-page">
   <main class:list={[{ "case-editorial": entry.data.layout === "editorial" }]} style={`--accent: ${entry.data.accent}; --accent-text: color-mix(in srgb, ${entry.data.accent} 75%, #000);`}>
     <div class="layout">
       {phases.length > 0 && (
@@ -78,7 +78,7 @@ const titleRest = titleWords.slice(1).join(" ");
         </span>
         <header class:list={["hero-head", { "is-editorial": isEditorial }]}>
           {isEditorial && <p class="hero-label">{entry.data.client} · {entry.data.projectType}</p>}
-          <h1>{isEditorial ? <>{titleFirst}<br />{titleRest}</> : entry.data.title}</h1>
+          <h1>{isEditorial ? <>{titleFirst} <br />{titleRest}</> : entry.data.title}</h1>
           {entry.data.lede && <p class="lede">{entry.data.lede}</p>}
         </header>
         {isEditorial && (
@@ -693,23 +693,28 @@ const titleRest = titleWords.slice(1).join(" ");
    * extend past it. Other case studies keep the default styles above.
    */
   .case-editorial {
-    --gutter: var(--space-4);
-    --wide: min(1040px, calc(100vw - 2 * var(--gutter)));
-  }
-
-  @media (max-width: 600px) {
-    .case-editorial {
-      --gutter: var(--space-2);
-    }
+    --gutter: var(--case-gutter);
+    --wide: calc(min(1200px, 100vw) - 2 * var(--case-gutter));
   }
 
   .case-editorial .content {
     max-width: 1040px;
   }
 
-  /* The page takes the full width available, so the grid lines up with the margins. */
+  /* One outer container: 1200px maximum, centred, with the same gutter as the site header. */
+  body.case-study-page {
+    --case-gutter: clamp(24px, 4vw, 64px);
+  }
+
+  body.case-study-page .site-header {
+    max-width: 1200px;
+    padding: 0 var(--case-gutter);
+  }
+
   main.case-editorial {
     max-width: none;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   @media (min-width: 1400px) {
@@ -1122,10 +1127,8 @@ const titleRest = titleWords.slice(1).join(" ");
 
   /* Final screen: the largest image on the page, breaking out past the reading column and centred. */
   .case-editorial .prose figure.final-showcase {
-    --c: min(1040px, calc(100vw - 2 * var(--gutter)));
-    --w: min(1240px, calc(100vw - 2 * var(--gutter)));
-    width: var(--w);
-    margin-left: calc((var(--c) - var(--w)) / 2);
+    width: var(--wide);
+    margin-left: 0;
   }
 
   /* Metadata values sit a step heavier than their labels, as on the homepage. */
@@ -1773,7 +1776,7 @@ const titleRest = titleWords.slice(1).join(" ");
 <style is:global>
   /* Layout: one centred 1200px container, one left edge for every block, and a 740px reading column. */
   .case-editorial {
-    --wide: min(1200px, calc(100vw - 2 * var(--gutter)));
+    --wide: calc(min(1200px, 100vw) - 2 * var(--case-gutter));
   }
 
   .case-editorial .layout {
@@ -1785,12 +1788,14 @@ const titleRest = titleWords.slice(1).join(" ");
   }
 
   .case-editorial .content {
+    box-sizing: border-box;
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 var(--case-gutter);
   }
 
   .case-editorial .prose {
-    max-width: 740px;
+    max-width: 720px;
   }
 
   .case-editorial .prose p.phase-label {
@@ -1974,6 +1979,743 @@ const titleRest = titleWords.slice(1).join(" ");
 
   .case-editorial .prose .rail-compare {
     margin-top: var(--space-2);
+  }
+</style>
+
+<style is:global>
+  /* Shared 12-column grid for the case study. Standard blocks span the grid; paragraphs span 8 columns. */
+  .case-editorial {
+    --col-gap: 24px;
+  }
+
+  .case-editorial .prose {
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    align-items: start;
+  }
+
+  .case-editorial .prose > * {
+    grid-column: 1 / -1;
+  }
+
+  .case-editorial .prose > p,
+  .case-editorial .prose > ul,
+  .case-editorial .prose > ol,
+  .case-editorial .prose > .section-intro {
+    grid-column: 1 / span 8;
+  }
+
+  .case-editorial .prose .wide,
+  .case-editorial .prose .split,
+  .case-editorial .prose .pair,
+  .case-editorial .prose .photo-pair,
+  .case-editorial .prose .product-shot {
+    width: auto;
+    left: 0;
+    transform: none;
+  }
+
+  /* Spacing scale: 16px between paragraphs, 24px from text to a visual, 8px from a visual to its caption. */
+  .case-editorial .prose > * + * {
+    margin-top: 16px;
+  }
+
+  .case-editorial .prose > figure,
+  .case-editorial .prose > .photo-pair,
+  .case-editorial .prose > .stage-grid,
+  .case-editorial .prose > .findings,
+  .case-editorial .prose > .research-stats,
+  .case-editorial .prose > .routes,
+  .case-editorial .prose > .categories,
+  .case-editorial .prose > .pair,
+  .case-editorial .prose > .split,
+  .case-editorial .prose > .dependency,
+  .case-editorial .prose > .annotations,
+  .case-editorial .prose > .takeaways,
+  .case-editorial .prose > .areas {
+    margin-top: 24px;
+  }
+
+  .case-editorial .prose > .flow-note,
+  .case-editorial .prose > .disclaimer {
+    margin-top: 16px;
+  }
+
+  .case-editorial .prose > h2 {
+    margin: 48px 0 0;
+  }
+
+  .case-editorial .prose > .phase-label + h2 {
+    margin-top: 8px;
+  }
+
+  .case-editorial .prose > h3 {
+    margin-top: 40px;
+  }
+
+  .case-editorial .prose > h3 + p,
+  .case-editorial .prose > h3 + .section-intro {
+    margin-top: 16px;
+  }
+
+  .case-editorial .prose figcaption {
+    margin-top: 8px;
+  }
+
+  .case-editorial .prose p.phase-label {
+    margin-top: var(--space-6);
+  }
+
+  /* Grid placement for the inner groups. */
+  .case-editorial .areas {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .case-editorial .areas .area {
+    grid-column: span 4;
+  }
+
+  .case-editorial .areas .area h3 {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .case-editorial .areas .area p {
+    margin-top: 16px;
+  }
+
+  .case-editorial .findings > div,
+  .case-editorial .research-stat {
+    min-width: 0;
+  }
+
+  .case-editorial .research-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .case-editorial .categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  .case-editorial .prose .findings.wide {
+    column-gap: var(--col-gap);
+  }
+
+  .case-editorial .prose .photo-pair img {
+    border-radius: 4px;
+  }
+
+  /* Hero and metadata sit on the same grid as the chapters. */
+  .case-editorial .hero-head .lede {
+    margin-top: 24px;
+  }
+
+  .case-editorial .hero-figure {
+    margin: 24px 0 32px;
+  }
+
+  @media (max-width: 767px) {
+    .case-editorial .prose > p,
+    .case-editorial .prose > ul,
+    .case-editorial .prose > ol,
+    .case-editorial .prose > .section-intro {
+      grid-column: 1 / -1;
+    }
+
+    .case-editorial .areas .area {
+      grid-column: 1 / -1;
+      margin-top: 24px;
+    }
+
+    .case-editorial .areas .area:first-child {
+      margin-top: 0;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Palette and type tokens, scoped to the case study. */
+  .case-editorial {
+    --fg: #171717;
+    --body: #383838;
+    --muted: #666666;
+    --border: #DEDEDE;
+    --accent: #274E70;
+    --tint: #EDF3F7;
+    --pain: #F6EEE6;
+    --pain-text: #7A4B1F;
+    --group-gap: 32px;
+    --decision-gap: 48px;
+    color: var(--body);
+  }
+
+  .case-editorial .prose {
+    --accent: #274E70;
+    --accent-text: #274E70;
+  }
+
+  /* Type scale: hero 64-72, chapter 36-40, subsection 24-28, small heading 18-20, body 17, captions 14. */
+  .case-editorial .hero-head h1 {
+    font-size: clamp(4rem, 5.5vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--fg);
+  }
+
+  .case-editorial .hero-head .lede {
+    color: var(--body);
+  }
+
+  .case-editorial .prose > h2 {
+    font-size: clamp(2.25rem, 3.2vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--fg);
+  }
+
+  .case-editorial .prose > h3 {
+    font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--fg);
+    margin-top: var(--decision-gap);
+  }
+
+  .case-editorial .prose h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--fg);
+  }
+
+  .case-editorial .prose p,
+  .case-editorial .prose li {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--body);
+  }
+
+  .case-editorial .prose strong {
+    font-weight: 500;
+    color: var(--fg);
+  }
+
+  .case-editorial .prose figcaption,
+  .case-editorial .flow-note {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .case-editorial .prose p.phase-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* Spacing: 16 between paragraphs, 24 text to visual, 8 visual to caption, 32 between groups, 48 between decisions. */
+  .case-editorial .prose > figure figcaption,
+  .case-editorial .prose .pair figcaption {
+    margin-top: 8px;
+  }
+
+  .case-editorial .prose > .findings,
+  .case-editorial .prose > .research-stats,
+  .case-editorial .prose > .stage-grid,
+  .case-editorial .prose > .routes,
+  .case-editorial .prose > .rail-compare,
+  .case-editorial .prose > .split {
+    margin-top: 24px;
+  }
+
+  .case-editorial .takeaways li + li {
+    margin-top: var(--group-gap);
+  }
+
+  .case-editorial .takeaways h3 {
+    font-size: 1.25rem;
+    margin-top: 0;
+  }
+
+  main.case-editorial {
+    padding-bottom: 48px;
+  }
+
+  /* Primer: connecting line and arrow between stops. */
+  .case-editorial .route-steps li {
+    position: relative;
+  }
+
+  .case-editorial .route-steps li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: 64px;
+    right: -12px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.45;
+  }
+
+  .case-editorial .route-steps li:not(:last-child)::after {
+    content: "\2192";
+    position: absolute;
+    top: 19px;
+    right: -18px;
+    font-size: 14px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .case-editorial .step-label {
+    color: var(--fg);
+  }
+
+  .case-editorial .step-sub {
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    .case-editorial .route-steps li:not(:last-child)::before {
+      top: 56px;
+      left: 27px;
+      right: auto;
+      bottom: -24px;
+      width: 1px;
+      height: auto;
+    }
+
+    .case-editorial .route-steps li:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  /* Customer journey: connected numbered stages, user-goal labels, and warm pain-point panels. */
+  .case-editorial .stage-grid {
+    gap: 32px 24px;
+  }
+
+  .case-editorial .stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .case-editorial .stage-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--accent);
+    background: #FFFFFF;
+    position: relative;
+    z-index: 1;
+  }
+
+  .case-editorial .stage:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 40px;
+    right: -24px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.45;
+  }
+
+  .case-editorial .stage h4 {
+    margin: 0;
+  }
+
+  .case-editorial .stage .tag-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .case-editorial .stage p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--body);
+  }
+
+  .case-editorial .stage p.pain {
+    background: var(--pain);
+    padding: 12px;
+    border-radius: 4px;
+    color: var(--body);
+  }
+
+  .case-editorial .stage p.pain .tag-label {
+    color: var(--pain-text);
+  }
+
+  @media (max-width: 767px) {
+    .case-editorial .stage:not(:last-child)::after {
+      display: none;
+    }
+  }
+
+  /* Findings: small numbered labels, strong headings, hairline dividers. */
+  .case-editorial .findings.wide > div {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .case-editorial .finding-num {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .case-editorial .findings.wide h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--fg);
+  }
+
+  .case-editorial .findings.wide p {
+    font-size: 1rem;
+    color: var(--body);
+  }
+
+  /* Rail-event comparison: the structural difference, shown as a short hierarchy. */
+  .case-editorial .option-label {
+    margin: 0 0 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .case-editorial .option-label.option-preferred {
+    color: var(--accent);
+  }
+
+  .case-editorial .tree {
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1rem;
+    color: var(--fg);
+  }
+
+  .case-editorial .tree li + li {
+    margin-top: 8px;
+  }
+
+  .case-editorial .tree.nested > li {
+    padding-left: 0;
+  }
+
+  .case-editorial .tree.nested ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--accent);
+    list-style: none;
+  }
+
+  .case-editorial .tree.flat li {
+    padding-left: 16px;
+    border-left: 1px solid var(--accent);
+  }
+
+  /* Final product annotations: accent lead-ins. */
+  .case-editorial .prose figure.product-shot + ul strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Contrast and borders stay neutral: no decorative shadows. */
+  .case-editorial .prose .photo-pair img,
+  .case-editorial .prose img {
+    border-radius: 4px;
+    box-shadow: none;
+  }
+</style>
+
+<style is:global>
+  /* Editorial composition patterns on the shared 12-column grid. */
+  .case-editorial .prose .pattern-b .split-left {
+    grid-column: 1 / span 4;
+  }
+
+  .case-editorial .prose .pattern-b .split-right {
+    grid-column: 5 / span 8;
+  }
+
+  .case-editorial .prose .pattern-c .split-left {
+    grid-column: 1 / span 6;
+  }
+
+  .case-editorial .prose .pattern-c .split-right {
+    grid-column: 7 / span 6;
+  }
+
+  .case-editorial .prose .pattern-b .split-left > * + *,
+  .case-editorial .prose .pattern-c .split-left > * + *,
+  .case-editorial .prose .pattern-c .split-right > * + * {
+    margin-top: 16px;
+  }
+
+  /* Logistics primer: both journeys share one width; the stops are distributed evenly. */
+  .case-editorial .primer-split .routes {
+    width: auto;
+    gap: 40px;
+    margin-top: 0;
+  }
+
+  .case-editorial .route-steps {
+    grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+    column-gap: 4px;
+  }
+
+  .case-editorial .route-steps .step-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .case-editorial .route-steps .step-label {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    overflow-wrap: normal;
+    hyphens: manual;
+  }
+
+  .case-editorial .route-steps .step-sub {
+    font-size: 0.8125rem;
+  }
+
+  /* Below the desktop breakpoint, every composition stacks in reading order. */
+  @media (max-width: 1279px) {
+    .case-editorial .prose .pattern-b .split-left,
+    .case-editorial .prose .pattern-b .split-right,
+    .case-editorial .prose .pattern-c .split-left,
+    .case-editorial .prose .pattern-c .split-right {
+      grid-column: 1 / -1;
+    }
+
+    .case-editorial .prose .pattern-b .split-left,
+    .case-editorial .prose .pattern-c .split-left {
+      margin-bottom: 24px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .case-editorial .route-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Final visual refinement: footer, hero spacing, metadata, and the composition changes. */
+  body.case-study-page .site-footer {
+    max-width: 1200px;
+    padding-left: var(--case-gutter);
+    padding-right: var(--case-gutter);
+  }
+
+  main.case-editorial {
+    padding-top: 32px;
+  }
+
+  .case-editorial .back {
+    margin-bottom: 16px;
+  }
+
+  .case-editorial .logo-chip {
+    margin-bottom: 16px;
+  }
+
+  .case-editorial .hero-head .hero-label {
+    margin-bottom: 8px;
+  }
+
+  .case-editorial dl.meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 24px;
+    column-gap: 24px;
+    margin: 0 0 24px;
+    padding-top: 24px;
+  }
+
+  .case-editorial .prose p.confidential {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  /* Logistics primer: short introduction, both journeys in one blue-gray composition, longer text below. */
+  .case-editorial .primer-visual {
+    width: auto;
+    margin-top: 24px;
+    padding: 32px;
+    background: #EDF3F7;
+    border-radius: 4px;
+  }
+
+  .case-editorial .primer-visual .routes {
+    width: 100%;
+    margin: 0;
+    gap: 40px;
+  }
+
+  .case-editorial .primer-visual + p {
+    margin-top: 24px;
+  }
+
+  .case-editorial .disclaimer {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    .case-editorial .primer-visual {
+      padding: 16px;
+    }
+  }
+
+  /* Business context: 4-column heading, 8-column narrative. */
+  .case-editorial .prose .pattern-d .split-left {
+    grid-column: 1 / span 4;
+  }
+
+  .case-editorial .prose .pattern-d .split-right {
+    grid-column: 5 / span 8;
+  }
+
+  .case-editorial .prose .pattern-d .split-left h2 {
+    margin: 0;
+  }
+
+  .case-editorial .prose .pattern-d .split-right > * + * {
+    margin-top: 16px;
+  }
+
+  @media (max-width: 1279px) {
+    .case-editorial .prose .pattern-d .split-left,
+    .case-editorial .prose .pattern-d .split-right {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Prioritization: top-aligned narrative and diagram; the caption is subordinate. */
+  .case-editorial .prose .pattern-b {
+    align-items: start;
+  }
+
+  .case-editorial .prose .pattern-b .split-right .dependency {
+    margin-top: 0;
+  }
+
+  .case-editorial .prose .pattern-b .split-right .flow-note {
+    margin-top: 12px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  /* Decisions are separated by 64px; reflection items by 32px. */
+  .case-editorial .prose > h3 {
+    margin-top: 64px;
+  }
+
+  /* Rail-event comparison: two equal visuals with the same stage size. */
+  .case-editorial .rail-compare h4 {
+    margin: 0;
+  }
+
+  .case-editorial .rail-visual {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    height: 120px;
+    margin-top: 8px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #FFFFFF;
+  }
+
+  .case-editorial .rail-visual.flat {
+    border-color: var(--accent);
+  }
+
+  .case-editorial .rail-stage {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    color: var(--fg);
+    background: #FFFFFF;
+    text-align: center;
+  }
+
+  .case-editorial .rail-group {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px dashed var(--accent);
+    border-radius: 4px;
+    background: var(--tint);
+  }
+
+  .case-editorial .rail-group-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .case-editorial .rail-legs {
+    display: flex;
+    gap: 8px;
+  }
+
+  .case-editorial .rail-legs .rail-stage {
+    background: #FFFFFF;
+  }
+
+  @media (max-width: 600px) {
+    .case-editorial .rail-visual {
+      height: auto;
+      min-height: 96px;
+      padding: 12px;
+    }
   }
 </style>
 

@@ -3,7 +3,7 @@ const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path.startsWith(href);
 // The homepage hero already carries this line, so the header omits it there.
-const showTagline = path !== "/";
+const showTagline = !path.startsWith("/work/");
 ---
 
 <header class="site-header">
