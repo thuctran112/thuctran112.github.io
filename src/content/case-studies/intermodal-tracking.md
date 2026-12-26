@@ -8,20 +8,20 @@ accent: "#17468c"
 cover: swift-cover.jpg
 layout: editorial
 lede: Redesigning fragmented operational workflows beyond the limitations of a legacy transportation system.
-client: Knight-Swift Transportation
+client: Knight-Swift
 timeframe: "2022–2023"
-role: Product designer
-team: Cross-functional design, research, product, and engineering team
+role: Product Designer
+team: Design, research, product & engineering
 metadata: Simplifying intermodal planning and daily operations
 tags: Enterprise · Logistics
-projectType: Enterprise workflow redesign
-platform: Web application
-users: Customer service representatives, planners, and driver managers
-status: Paused before launch
+projectType: Enterprise product design
+platform: Enterprise web
+users: Customer service, planners & driver managers
+status: Paused pre-launch
 protected: true
 ---
 
-<p class="confidential">Certain project details and visual assets have been omitted or anonymized to respect confidentiality agreements. This case study focuses on my design approach, responsibilities, and contributions.</p>
+<p class="confidential">Some project details and visual assets are omitted or anonymized to respect confidentiality agreements.</p>
 
 <p class="phase-label">PROJECT OVERVIEW AND ROLE</p>
 
@@ -35,7 +35,7 @@ protected: true
 
 ### Research and information architecture
 
-I took part in the information inventory and information architecture exercises, collaborated with the UX researcher to understand operational workflows, and confirmed the shipment journey and business requirements with the product owner.
+I took part in information inventory and architecture work, worked with the UX researcher on operational workflows, and confirmed the journey and requirements with the product owner.
 
 </div>
 
@@ -43,7 +43,7 @@ I took part in the information inventory and information architecture exercises,
 
 ### Interaction and workflow design
 
-I took primary responsibility for sketching and developing the Order Details design concepts, designed the interactive shipment timeline, and designed the planning dashboard workflow end-to-end.
+I took primary responsibility for the Order Details concepts, designed the interactive timeline, and designed the planning dashboard workflow end to end.
 
 </div>
 
@@ -51,21 +51,15 @@ I took primary responsibility for sketching and developing the Order Details des
 
 ### Design system
 
-I established a shared design system, using Vue Material as a foundation, and helped maintain design consistency as the team expanded.
+I established a shared design system on Vue Material and helped maintain consistency as the team grew.
 
 </div>
 
 </div>
 
-## The proposed product
+### The proposed experience
 
-The proposed Order Details screen gives employees one workspace for a shipment:
-
-- Order context: identifiers, status, and billing at the top.
-- The shipment journey: transportation stages in order, from pickup to delivery.
-- Expandable stages: details appear when they are needed.
-- Appointment scheduling inside each stage, with three states: Schedule, Pending confirmation, and Confirmed.
-- A map beside the stages, showing the locations involved in the shipment.
+A connected workspace for managing shipment progress, scheduling appointments, interpreting geographic information, and coordinating planning activities.
 
 <p class="phase-label">THE LOGISTICS CHALLENGE</p>
 
@@ -73,47 +67,43 @@ The proposed Order Details screen gives employees one workspace for a shipment:
 
 Intermodal transportation combines multiple modes of transportation, typically trucks and trains, to move a shipment from its origin to its destination.
 
-<div class="primer-visual">
-
-<div class="routes">
-
-<div class="route">
-
-<h3>Straightforward journey</h3>
-
-<p class="route-note">One rail movement.</p>
-
-<ol class="route-steps" style="--n:5">
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19Z M-16 19V-2H16V19 M-16 5H16 M-16 12H16"/><path d="M-30 19H30"/></svg><span class="step-label">Origin</span><span class="step-sub">Shipper</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg><span class="step-label">Truck pickup</span><span class="step-sub">First-mile transport</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-26" y="-25" width="52" height="43" rx="8"/><path d="M-17-17H17V-2H-17Z M-21 18L-29 28 M21 18L29 28 M-24 24H24"/><circle cx="-13" cy="9" r="2.5" fill="currentColor"/><circle cx="13" cy="9" r="2.5" fill="currentColor"/></svg><span class="step-label">Rail transport</span><span class="step-sub">Long-distance journey</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg><span class="step-label">Truck delivery</span><span class="step-sub">Last-mile transport</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19H-25Z M-15 19V-2H15V19"/><path d="M-7 7L-1 13 10 1"/></svg><span class="step-label">Destination</span><span class="step-sub">Delivery</span></li>
+<div class="journey-panel">
+<section class="journey" aria-labelledby="journey-straight">
+<h4 class="journey-title" id="journey-straight">Straightforward journey</h4>
+<p class="journey-note">One rail movement.</p>
+<ol class="journey-track">
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19Z M-16 19V-2H16V19 M-16 5H16 M-16 12H16"/><path d="M-30 19H30"/></svg></span><span class="journey-label">Origin</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg></span><span class="journey-label">Truck pickup</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-26" y="-25" width="52" height="43" rx="8"/><path d="M-17-17H17V-2H-17Z M-21 18L-29 28 M21 18L29 28 M-24 24H24"/><circle cx="-13" cy="9" r="2.5" fill="currentColor"/><circle cx="13" cy="9" r="2.5" fill="currentColor"/></svg></span><span class="journey-label">Rail transport</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg></span><span class="journey-label">Truck delivery</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19H-25Z M-15 19V-2H15V19"/><path d="M-7 7L-1 13 10 1"/></svg></span><span class="journey-label">Destination</span></li>
 </ol>
-
-</div>
-
-<div class="route">
-
-<h3>Multi-stage journey</h3>
-
-<p class="route-note">Two rail movements, a terminal transfer, and a temporary hold.</p>
-
-<ol class="route-steps" style="--n:8">
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19Z M-16 19V-2H16V19 M-16 5H16 M-16 12H16"/><path d="M-30 19H30"/></svg><span class="step-label">Origin</span><span class="step-sub">Shipper</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg><span class="step-label">Truck pickup</span><span class="step-sub">First-mile transport</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-26" y="-25" width="52" height="43" rx="8"/><path d="M-17-17H17V-2H-17Z M-21 18L-29 28 M21 18L29 28 M-24 24H24"/><circle cx="-13" cy="9" r="2.5" fill="currentColor"/><circle cx="13" cy="9" r="2.5" fill="currentColor"/></svg><span class="step-label">Rail leg A</span><span class="step-sub">First rail movement</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#85633B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-29-11H25 M18-18L25-11 18-4 M29 12H-25 M-18 5L-25 12-18 19"/></svg><span class="step-label">Terminal transfer</span><span class="step-sub">By truck</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-26" y="-25" width="52" height="43" rx="8"/><path d="M-17-17H17V-2H-17Z M-21 18L-29 28 M21 18L29 28 M-24 24H24"/><circle cx="-13" cy="9" r="2.5" fill="currentColor"/><circle cx="13" cy="9" r="2.5" fill="currentColor"/></svg><span class="step-label">Rail leg B</span><span class="step-sub">Second rail movement</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#85633B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-29" y="-17" width="58" height="29" rx="2"/><path d="M-22-10H22 M-22-3H22 M-22 4H22 M-33 21H33 M-23 21V28 M23 21V28"/></svg><span class="step-label">Staging yard</span><span class="step-sub">Temporary hold</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg><span class="step-label">Truck delivery</span><span class="step-sub">Last-mile transport</span></li>
-<li><svg class="step-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19H-25Z M-15 19V-2H15V19"/><path d="M-7 7L-1 13 10 1"/></svg><span class="step-label">Destination</span><span class="step-sub">Delivery</span></li>
+</section>
+<section class="journey" aria-labelledby="journey-multi">
+<h4 class="journey-title" id="journey-multi">Multi-stage journey</h4>
+<p class="journey-note">Two rail movements, a terminal transfer, and a temporary hold.</p>
+<ol class="journey-track">
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19Z M-16 19V-2H16V19 M-16 5H16 M-16 12H16"/><path d="M-30 19H30"/></svg></span><span class="journey-label">Origin</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg></span><span class="journey-label">Truck pickup</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-26" y="-25" width="52" height="43" rx="8"/><path d="M-17-17H17V-2H-17Z M-21 18L-29 28 M21 18L29 28 M-24 24H24"/><circle cx="-13" cy="9" r="2.5" fill="currentColor"/><circle cx="13" cy="9" r="2.5" fill="currentColor"/></svg></span><span class="journey-label">Rail leg A</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#85633B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-29-11H25 M18-18L25-11 18-4 M29 12H-25 M-18 5L-25 12-18 19"/></svg></span><span class="journey-label">Terminal transfer</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-26" y="-25" width="52" height="43" rx="8"/><path d="M-17-17H17V-2H-17Z M-21 18L-29 28 M21 18L29 28 M-24 24H24"/><circle cx="-13" cy="9" r="2.5" fill="currentColor"/><circle cx="13" cy="9" r="2.5" fill="currentColor"/></svg></span><span class="journey-label">Rail leg B</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#85633B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-29" y="-17" width="58" height="29" rx="2"/><path d="M-22-10H22 M-22-3H22 M-22 4H22 M-33 21H33 M-23 21V28 M23 21V28"/></svg></span><span class="journey-label">Staging yard</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-30" y="-18" width="37" height="32" rx="2"/><path d="M7-9H20L30 2V14H7 M13-9V2H29"/><circle cx="-18" cy="16" r="6" fill="white"/><circle cx="21" cy="16" r="6" fill="white"/><path d="M-22-10H-1 M-22-3H-1"/></svg></span><span class="journey-label">Truck delivery</span></li>
+<li class="journey-link" aria-hidden="true"></li>
+<li class="journey-stop"><span class="journey-node"><svg class="journey-icon" viewBox="-36 -36 72 72" aria-hidden="true" fill="none" stroke="#315C78" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-25 19V-11L0-27 25-11V19H-25Z M-15 19V-2H15V19"/><path d="M-7 7L-1 13 10 1"/></svg></span><span class="journey-label">Destination</span></li>
 </ol>
-
-</div>
-
-</div>
-
+</section>
 </div>
 
 Throughout the journey, customer service, planners, operations teams and driver managers coordinate appointments, resources, shipment progress and operational exceptions. Every additional stage can introduce new locations, events, tasks and responsibilities.
@@ -269,102 +259,145 @@ Understanding shipment progress meant separating the overall shipment status fro
 
 ### Balancing information visibility with technical complexity
 
-Rail moves raised a question of information relevance: how many levels of grouping the screen should add, and what retrieving and flagging the events would cost. I developed design explorations that added a grouping level for rail events. The team preferred a flatter structure.
+Rail moves raised a question of information relevance: how many levels of grouping the screen should add, and what retrieving and flagging the events would cost. I developed design explorations that added a grouping level for rail events.
 
-<div class="split split-even rail-compare">
-
-<div class="split-left">
-
-<p class="option-label option-preferred">Preferred</p>
-
-#### Individual transportation stages
-
-<div class="rail-visual flat" role="img" aria-label="Flat structure: rail leg 1 and rail leg 2 sit side by side as separate stages.">
-<span class="rail-stage">Rail leg 1</span>
-<span class="rail-stage">Rail leg 2</span>
+<div class="compare-pair">
+<div class="compare-item is-selected">
+<p class="compare-label">Preferred</p>
+<h4 class="compare-title">Individual transportation stages</h4>
+<div class="compare-visual" role="img" aria-label="Vertical structure: truck pickup, rail leg 1, rail leg 2, and truck delivery are separate stages.">
+<div class="stage-node">Truck pickup</div>
+<div class="stage-node is-rail">Rail leg 1</div>
+<div class="stage-node is-rail">Rail leg 2</div>
+<div class="stage-node">Truck delivery</div>
 </div>
-
-Each rail leg is its own stage. People can open the leg they need without an extra grouping level.
-
+<p class="compare-text">Each rail leg is its own stage. People can open the leg they need without an extra grouping level.</p>
 </div>
-
-<div class="split-right">
-
-<p class="option-label">Not preferred</p>
-
-#### Additional grouping level
-
-<div class="rail-visual nested" role="img" aria-label="Nested structure: rail leg 1 and rail leg 2 sit inside a combined rail journey group.">
-<div class="rail-group">
-<span class="rail-group-label">Combined rail journey</span>
-<div class="rail-legs">
-<span class="rail-stage">Rail leg 1</span>
-<span class="rail-stage">Rail leg 2</span>
+<div class="compare-item">
+<p class="compare-label">Not preferred</p>
+<h4 class="compare-title">Additional grouping level</h4>
+<div class="compare-visual" role="img" aria-label="Vertical structure with a grouping level: rail leg 1 and rail leg 2 sit inside a combined rail journey between the truck stages.">
+<div class="stage-node">Truck pickup</div>
+<div class="stage-group">
+<span class="stage-group-label">Combined rail journey</span>
+<div class="stage-node is-rail">Rail leg 1</div>
+<div class="stage-node is-rail">Rail leg 2</div>
 </div>
+<div class="stage-node">Truck delivery</div>
 </div>
+<p class="compare-text">Rail legs sit under a combined rail journey. Retrieving, flagging, and displaying many routine events beneath it was anticipated to add complexity.</p>
 </div>
-
-Rail legs sit under a combined rail journey. Retrieving, flagging, and displaying many routine events beneath it was anticipated to add complexity.
-
-</div>
-
 </div>
 
 <p class="flow-note">Illustrative comparison of the two structures. It is not the original exploration artifacts.</p>
 
-Employees generally had limited need to interact with individual routine events while a shipment was traveling by rail, so the flatter structure fit that need. This was a design-stage consideration. Engineering did not formally validate the performance concern, and the team made the final call.
+The team preferred the flatter structure. Employees generally had limited need to interact with individual routine events while a shipment was traveling by rail, so the flatter structure fit that need. This was a design-stage consideration. Engineering did not formally validate the performance concern, and the team made the final call.
 
 Information density was the other pressure inside each stage. Employees needed to see progress without reading every operational event. I explored showing the most recent past event and the nearest upcoming event by default, with more detail on expansion. Contextual details and actions would sit within the relevant stage. These default visibility rules are proposals from the wireframes. The final prototype does not confirm them.
 
 ### Designing around the shipment journey
 
-Fragmented navigation meant people moved between screens to follow one shipment, and the task they needed could sit far from the progress it depended on. I designed the interactive shipment timeline so stages, their events, and related tasks sit together.
+A shipment could involve multiple rail movements, transfers, appointments, and intermediate stops. Rather than treating these as isolated data points, I designed an interactive timeline that organized information and tasks around the shipment's journey.
+
+After exploring different layouts, we selected a vertical structure because it accommodated varying journey lengths and supported a natural scrolling experience. Expandable stages allowed employees to access operational details without overwhelming the overall view.
+
+We also positioned a map alongside the timeline. Employees were not always familiar with facility locations or ZIP codes, and integrated geographic information was intended to reduce the need to switch to external mapping tools.
 
 <p class="phase-label">THE PROPOSED EXPERIENCE</p>
 
-## Final product experience
+## A shipment timeline that doubles as a workspace
 
-<figure class="product-shot">
+<p class="showcase-lede">Bringing shipment progress, operational tasks, and geographic context into a single connected experience.</p>
 
-![Order Details screen: order context at the top, the shipment's transportation stages with appointment scheduling, and the map beside the stages](../../assets/case-studies/swift/order-details/order-details-after.jpg)
+<figure class="figure figure-overview">
+<div class="figure-media" role="button" tabindex="0" data-enlarge="enlarge-overview" aria-label="Enlarge image: Original high-fidelity Order Details screen">
 
-<figcaption>Original high-fidelity screenshot of the Order Details screen.</figcaption>
+![Original high-fidelity Order Details screen: order context at the top, the shipment's transportation stages with appointment scheduling, and the map beside the stages](../../assets/case-studies/swift/order-details/order-details-after.jpg)
 
+</div>
+<figcaption>Original high-fidelity screenshot of the Order Details screen. <svg class="figure-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></figcaption>
 </figure>
 
-### Interaction details
+<dialog class="enlarged" id="enlarge-overview" aria-labelledby="enlarge-overview-title">
+<p class="enlarged-title" id="enlarge-overview-title">Original high-fidelity screenshot of the Order Details screen</p>
 
-<figure class="detail-shot">
+![Original high-fidelity Order Details screen: order context at the top, the shipment's transportation stages with appointment scheduling, and the map beside the stages](../../assets/case-studies/swift/order-details/order-details-after.jpg)
+
+<button type="button" class="enlarged-close" data-close>Close</button>
+</dialog>
+
+<div class="detail">
+<figure class="figure">
+<div class="figure-media" role="button" tabindex="0" data-enlarge="enlarge-scheduling" aria-label="Enlarge image: Scheduling in context">
 
 ![Scheduling in context: the expanded pickup appointment with its date and time windows and a three-state confirmation control](../../assets/case-studies/swift/order-details/detail-scheduling-in-context.png)
 
-<figcaption>Scheduling in context. Expanded pickup appointment, from the original screenshot.</figcaption>
-
+</div>
+<figcaption>Expanded pickup appointment, from the original screenshot. <svg class="figure-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></figcaption>
 </figure>
+<div class="detail-text">
+<p class="detail-marker">01 / Interaction detail</p>
+<h3>Scheduling in context</h3>
+<p>Appointment scheduling is embedded directly within the relevant shipment stage, keeping operational tasks connected to the shipment journey.</p>
+<p>The confirmation control shows Schedule, Pending confirmation, or Confirmed.</p>
+</div>
+</div>
 
-**Scheduling in context.** The appointment's date and time windows, load type, and pickup number sit inside the stage they belong to. Its confirmation control shows Schedule, Pending confirmation, or Confirmed, with an Appointment Last Updated field beside it.
+<dialog class="enlarged" id="enlarge-scheduling" aria-labelledby="enlarge-scheduling-title">
+<p class="enlarged-title" id="enlarge-scheduling-title">Expanded pickup appointment</p>
 
-<figure class="detail-shot">
+![Scheduling in context: the expanded pickup appointment with its date and time windows and a three-state confirmation control](../../assets/case-studies/swift/order-details/detail-scheduling-in-context.png)
 
-![Managing information density: the vertical timeline with collapsed transportation stages and one expanded appointment](../../assets/case-studies/swift/order-details/detail-information-density.png)
+<button type="button" class="enlarged-close" data-close>Close</button>
+</dialog>
 
-<figcaption>Managing information density. Vertical timeline, from the original screenshot.</figcaption>
+<div class="detail">
+<figure class="figure">
+<div class="figure-media" role="button" tabindex="0" data-enlarge="enlarge-stages" aria-label="Enlarge image: Managing information density">
 
+![Collapsed rail transportation stages, each with an expansion control](../../assets/case-studies/swift/order-details/detail-collapsed-stages.png)
+
+</div>
+<figcaption>Collapsed transportation stages, from the original screenshot. <svg class="figure-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></figcaption>
 </figure>
+<div class="detail-text">
+<p class="detail-marker">02 / Interaction detail</p>
+<h3>Managing information density</h3>
+<p>Individual transportation stages can expand when additional detail is needed, keeping the overall journey manageable.</p>
+</div>
+</div>
 
-**Managing information density.** Transportation stages stay collapsed as single rows, so the full journey remains scannable. Opening a stage reveals its details, and the vertical layout keeps the sequence easy to follow.
+<dialog class="enlarged" id="enlarge-stages" aria-labelledby="enlarge-stages-title">
+<p class="enlarged-title" id="enlarge-stages-title">Collapsed transportation stages</p>
 
-<figure class="detail-shot">
+![Collapsed rail transportation stages, each with an expansion control](../../assets/case-studies/swift/order-details/detail-collapsed-stages.png)
 
-![Geographic context: the map beside the stages](../../assets/case-studies/swift/order-details/detail-geographic-context.png)
+<button type="button" class="enlarged-close" data-close>Close</button>
+</dialog>
 
-<figcaption>Geographic context. Map beside the stages, from the original screenshot.</figcaption>
+<div class="detail">
+<figure class="figure">
+<div class="figure-media" role="button" tabindex="0" data-enlarge="enlarge-map" aria-label="Enlarge image: Geographic context">
 
+![Map and facility popup: the facility information and the route segment beside the stages](../../assets/case-studies/swift/order-details/detail-geographic-context.png)
+
+</div>
+<figcaption>Facility information and route segment, from the original screenshot. <svg class="figure-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></figcaption>
 </figure>
+<div class="detail-text">
+<p class="detail-marker">03 / Interaction detail</p>
+<h3>Geographic context</h3>
+<p>Integrated mapping helps employees interpret unfamiliar facilities and shipment locations without leaving the operational workspace.</p>
+</div>
+</div>
 
-**Geographic context.** The map sits beside the stages, so people can see where a shipment's locations are without leaving the screen.
+<dialog class="enlarged" id="enlarge-map" aria-labelledby="enlarge-map-title">
+<p class="enlarged-title" id="enlarge-map-title">Facility information and route segment</p>
 
+![Map and facility popup: the facility information and the route segment beside the stages](../../assets/case-studies/swift/order-details/detail-geographic-context.png)
 
+<button type="button" class="enlarged-close" data-close>Close</button>
+</dialog>
 
 The stages, the appointment fields, and the three states appear in this screen. How transitions between the states behave has not been independently verified. Default event visibility and filters for notes, rail events, and other event types are proposals, and this screen does not show them.
 
@@ -384,7 +417,7 @@ The fixed delivery deadline pushed the team toward reuse. I established a shared
 
 The project did not reach production, so no operational results are available.
 
-In usability testing, users and the product owner responded positively to the timeline, the alerts, and drag-and-drop planning. They saw these as "faster and clearer than the legacy workflow." That is qualitative design-stage feedback, not a measured improvement.
+In usability testing, users and the product owner responded positively to the timeline, the alerts, and drag-and-drop planning. They described these as faster and clearer than the legacy workflow. That is qualitative design-stage feedback, not a measured improvement.
 
 ## What I would approach differently today
 
