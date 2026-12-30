@@ -11,9 +11,9 @@ const caseStudies = (await getCollection("caseStudies")).sort(
   <main>
     <section class="hero" aria-label="Introduction">
       <p class="eyebrow">Product designer</p>
-      <h2 class="headline">I make complicated things feel obvious.</h2>
+      <h1 class="headline">I make complicated things feel obvious.</h1>
       <div class="intro">
-        <p>I design enterprise products, scalable design systems, and thoughtful digital experiences that simplify how people work.</p>
+        <p>I turn complex workflows, fragmented information, and design challenges into intuitive products and scalable systems.</p>
         <p class="location">Based in Southern California</p>
       </div>
     </section>
@@ -62,7 +62,7 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     gap: var(--section-gap);
   }
 
-  /* 12-column grid: the headline takes nine columns and the intro sits beneath it, leaving the right edge open. */
+  /* 12-column grid: the headline takes eight columns; the intro sits in the last four, top-aligned with it. */
   .hero {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -80,10 +80,10 @@ const caseStudies = (await getCollection("caseStudies")).sort(
   }
 
   .headline {
-    grid-column: 1 / span 7;
+    grid-column: 1 / span 8;
     grid-row: 2;
     margin: 0;
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.02em;
@@ -272,8 +272,12 @@ const caseStudies = (await getCollection("caseStudies")).sort(
     }
   }
 
-  /* Mobile: every card and the hero text take the full column. */
+  /* Mobile: every card and the hero text take the full column. With one card per row, the 12-column gap is not needed. */
   @media (max-width: 700px) {
+    .works {
+      column-gap: 0;
+    }
+
     .work {
       grid-column: 1 / -1;
     }

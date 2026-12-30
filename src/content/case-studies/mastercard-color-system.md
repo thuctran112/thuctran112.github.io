@@ -9,7 +9,7 @@ cover: mastercard-cover.jpg
 timeframe: "2025 to 2026"
 role: UX designer
 collaboration: Design Lead, Engineering Team, Designer
-metadata: Building accessibility into an enterprise color system
+metadata: Replacing unmanaged internal libraries with 16 base colors that meet contrast standards, plus dark mode and governance
 tags: Design systems · Accessibility
 cardTitle: Building an accessible color system
 projectType: Internal product color palette / accessibility initiative

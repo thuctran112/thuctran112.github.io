@@ -12,7 +12,7 @@ Source of truth:
 
 - Container: 1200px maximum, centred (`.case-editorial .content`). Gutters are `clamp(24px, 4vw, 64px)` on both sides, so the content width is the same for the header, hero, chapters, visuals, and footer.
 - Grid: 12 columns with a 24px column gap. The prose is the grid (`.case-editorial .prose`). Every block starts on column 1 unless a pattern places it.
-- The header and footer use the same 1200px container and gutters on case study pages (`body.case-study-page`).
+- The header and footer use the same 1200px container and gutters on every page. The shared tokens are `--page-max` and `--page-inline` in `src/styles/global.css`, so the header name sits at the same position on the homepage, About, and case studies.
 - Do not add a new container, reading-width wrapper, or padded box inside a chapter.
 
 ## 2. Approved layout patterns
@@ -181,3 +181,30 @@ The journey is one reusable component: `section.journey` with a title, an option
 
 ### Verification
 `tests/layout/layout-check.py` checks the rules in this section at six widths: hero gaps, metadata grid and gaps, the role heading and description rows, subsection gap and size, and the journey's icon sizes, endpoint centres, connector clearance, and label separation. Visual hierarchy still needs a screenshot review. Capture the sections with `tests/layout/component-captures.py` and compare before and after.
+
+## 14. Homepage
+
+The homepage uses the same header, footer, container, gutters, and typography as the rest of the portfolio. Its own rules:
+
+### Header
+- Name on the left, Work, About, and Résumé on the right. No tagline, on any page. The same container and gutters on every page.
+- The name is not a heading. The page's own `h1` carries the page's main message, so each page has exactly one `h1`.
+
+### Hero
+- Headline: `h1`, "I make complicated things feel obvious.", taking at least 55% of the content width (seven of twelve columns).
+- Supporting description: a single paragraph in the right-hand columns (nine to twelve), top-aligned with the headline. On tablet and phones it stacks under the headline.
+- Location: small, uppercase, muted, and smaller than the description. It is subordinate, not a second headline.
+- No badges, decorative illustrations, or animation in the hero.
+
+### Selected work
+- Order: Swift as the full-width flagship, then Mastercard and EuroCTP as one pair, then ChargePoint and Beni as one pair.
+- Every card is a five-row subgrid: image, company line, title, description, and call to action. Cards in the same row share each row line, so descriptions and titles start on one line whatever their length.
+- Paired cards are separated by 32px, and rows by 64px.
+- Spacing inside a card: image to company line 24px; company line to title 16px (the title's own margin); title to description 8px.
+- Non-featured covers use a 16:10 frame. The Swift cover keeps its own proportions and is never cropped.
+- Descriptions add context. They do not repeat the card title.
+- On phones every card takes the full width, in order, with no column gap (twelve columns and eleven gaps would otherwise overflow a 342px column).
+- Header on phones: the name is 20px and stays on one line beside the navigation.
+
+### Verification
+`tests/layout/homepage-check.py` checks the header and footer edges, the single `h1`, the hero proportions, the featured width, paired-card alignment, card spacing, image proportions, and the 64px row gap at six widths.

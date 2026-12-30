@@ -2,14 +2,11 @@
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path.startsWith(href);
-// The homepage hero already carries this line, so the header omits it there.
-const showTagline = !path.startsWith("/work/");
 ---
 
 <header class="site-header">
   <a href="/" class="header-left">
-    <h1 class="site-name">Melody Tran</h1>
-    {showTagline && <p class="site-tagline">Product designer for complex enterprise and consumer products. I make complicated things feel obvious.</p>}
+    <p class="site-name">Melody Tran</p>
   </a>
   <nav aria-label="Primary" class="header-nav">
     <a href="/" aria-current={isActive("/") ? "page" : undefined}>Work</a>
@@ -32,22 +29,15 @@ const showTagline = !path.startsWith("/work/");
 
   .header-left {
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    align-items: center;
   }
 
   .site-name {
+    white-space: nowrap;
     font-size: 1.5rem;
     font-weight: 600;
     margin: 0;
     line-height: 1.2;
-  }
-
-  .site-tagline {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    margin: 0;
-    line-height: 1.4;
   }
 
   .header-nav {
@@ -95,6 +85,10 @@ const showTagline = !path.startsWith("/work/");
 
     .header-nav {
       gap: var(--space-2);
+    }
+
+    .site-name {
+      font-size: 1.25rem;
     }
   }
 </style>

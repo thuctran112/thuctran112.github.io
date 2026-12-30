@@ -64,8 +64,9 @@ ul {
   --space-7: 9rem;
 
   /* Shared page frame: the header and every homepage section use these, so edges line up. */
-  --page-max: 1440px;
-  --page-inline: clamp(20px, 5vw, 80px);
+  /* Portfolio-wide container (DESIGN_SYSTEM.md, section 1): the same width and gutters on every page. */
+  --page-max: 1200px;
+  --page-inline: clamp(24px, 4vw, 64px);
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 0.2s;
